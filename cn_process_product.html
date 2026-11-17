@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process and Product Labels for Chinese Patent Applications - Leo Liu</title>
+  <meta name="description" content="Process, product, or both labels for 45.9 million Chinese invention and utility-model applications, 1984-2026, keyed by CNIPA application number.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function(){
+      try {
+        fetch("https://wispy-dawn-595c.auleo-liu.workers.dev", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ page: window.location.pathname, referrer: document.referrer || "direct" }),
+          keepalive: true
+        }).catch(function(){});
+      } catch(e){}
+    })();
+  </script>
+  <style>
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .badge {
+      font-family: var(--mono); font-size: 0.82rem; padding: 4px 10px; border-radius: var(--radius);
+      background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line);
+    }
+    .badge.accent { background: var(--green-tint); color: var(--green-deep); border-color: var(--line-strong); font-weight: 600; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; margin-bottom: 32px; }
+    .btn-os {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: var(--radius);
+      font-size: 0.96rem; font-weight: 600; text-decoration: none; transition: all 0.2s var(--ease);
+    }
+    .btn-os.primary { background: var(--green); color: #ffffff; }
+    .btn-os.primary:hover { background: var(--green-deep); transform: translateY(-2px); color: #ffffff; }
+    .btn-os.secondary { background: var(--bg-raised); color: var(--ink); border: 1px solid var(--line); }
+    .btn-os.secondary:hover { border-color: var(--green); color: var(--green-deep); transform: translateY(-2px); }
+    .doc { max-width: 78ch; color: var(--ink-soft); line-height: 1.6; }
+    .doc p, .doc ul { margin: 0 0 14px; }
+    .doc ul { padding-left: 22px; }
+    .doc li { margin-bottom: 6px; }
+    .doc code, .data-table code { font-family: var(--mono); font-size: 0.86em; background: var(--bg-sunken); padding: 1px 5px; border-radius: 3px; }
+    .data-table { border-collapse: collapse; width: 100%; max-width: 900px; margin: 8px 0 22px; font-size: 0.92rem; }
+    .data-table th, .data-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .data-table th { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+    .data-table td.num, .data-table th.num { text-align: right; font-family: var(--mono); }
+    .code-block {
+      background: var(--bg-sunken); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px;
+      font-family: var(--mono); font-size: 0.86rem; color: var(--ink); overflow-x: auto; line-height: 1.5;
+      white-space: pre; max-width: 900px; margin: 8px 0 20px;
+    }
+    .code-comment { color: var(--ink-faint); }
+    .hash { font-family: var(--mono); font-size: 0.78rem; word-break: break-all; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="nav-brand">Leo Liu</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="software.html" class="active">Software</a></li>
+          <li><a href="teaching.html">Teaching</a></li>
+          <li><a href="blog.html" class="nav-pill">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section style="padding: 32px 0 20px;">
+      <div class="container">
+        <div class="page-header" style="margin-bottom: 16px;">
+          <p class="hero-kicker">dataset / chinese patents</p>
+          <h1 style="font-size: 2.3rem; margin-bottom: 10px;">Process and Product Labels for Chinese Patent Applications</h1>
+          <p style="font-size: 1.1rem; max-width: 70ch; line-height: 1.6; color: var(--ink-soft);">
+            Every Chinese invention (发明) and utility-model (实用新型) application in the Google Patents export, 45,945,067 applications filed 1984&ndash;2026, labelled as product, process, or both. The label is read from the Chinese title: CNIPA's examination guidelines (Part II, ch. 2, s. 2.2.1) require the title to name the claimed subject and its type (product or method), as in 拉链及其制造方法. Rows are keyed by the CNIPA application number (申请号).
+          </p>
+        </div>
+        <div class="badge-row">
+          <span class="badge accent">45,945,067 applications</span>
+          <span class="badge">filed 1984&ndash;2026</span>
+          <span class="badge">key: CNIPA 申请号</span>
+          <span class="badge">Parquet and CSV</span>
+        </div>
+        <div class="cta-row">
+          <a href="https://www.dropbox.com/scl/fi/j1vl25myh7zz2x6w0dmed/cn_process_product.parquet?rlkey=e0thoi67bbavf4966g4mvcvzv&amp;dl=1" class="btn-os primary">Download Parquet (1.2 GB)</a>
+          <a href="https://www.dropbox.com/scl/fi/0eh5tiab1snwi6a1ytffp/cn_process_product.csv.gz?rlkey=vz7a4vwk1avq5qdz84j13cdjs&amp;dl=1" class="btn-os secondary">Download CSV.gz (1.5 GB)</a>
+          <a href="https://www.dropbox.com/scl/fi/4mtl8hxxu4loutff8hh4j/README.md?rlkey=x4e3xhmwn03r9xb10fn9kt01w&amp;dl=1" class="btn-os secondary">README</a>
+          <a href="https://www.dropbox.com/scl/fo/klquv0xjfgf5sdgz0u9dj/ALgy2pIDFEP9gwT24P_-ZTk?rlkey=arbx26wq50so3oee6y95r9oa5&amp;dl=0" class="btn-os secondary">Dropbox folder</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Columns</h2>
+          <span class="section-count">one row per application</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Column</th><th>Content</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>an</code></td><td>CNIPA application number (申请号) with check digit</td><td><code>CN202310388858.9</code>, <code>CN00100001.2</code></td></tr>
+              <tr><td><code>an_digits</code></td><td>the same number without <code>CN</code>, the dot, and the check digit</td><td><code>202310388858</code>, <code>00100001</code></td></tr>
+              <tr><td><code>pub_a</code></td><td>application publication number (公开号), inventions only</td><td><code>CN116609380A</code></td></tr>
+              <tr><td><code>pub_grant</code></td><td>grant publication number (授权公告号)</td><td><code>CN103597559B</code>, <code>CN205586920U</code></td></tr>
+              <tr><td><code>type</code></td><td><code>invention</code> or <code>utility_model</code></td><td></td></tr>
+              <tr><td><code>fyear</code></td><td>filing year (申请日) in Google Patents</td><td></td></tr>
+              <tr><td><code>granted</code></td><td>granted by the export date (April 2026)</td><td></td></tr>
+              <tr><td><code>title_zh</code></td><td>Chinese title that was classified (latest publication)</td><td></td></tr>
+              <tr><td><code>ptype</code></td><td>0 product, 1 process, 2 both</td><td></td></tr>
+              <tr><td><code>ptype_label</code></td><td><code>product</code>, <code>process</code>, <code>both</code></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc">
+          <p>To match other data, join on <code>an</code>, the format of CNIPA and incoPat. If your numbers lack the <code>CN</code> prefix or the check digit, join on <code>an_digits</code>. Numbers issued before October 2003 have 8 digits and later ones 12. The check digit applies weights 2&ndash;9 and 2&ndash;5 to the digits and takes the sum mod 11, writing 10 as X. It matches all 278,911 application numbers in CNIPA's patent licence registry, and 278,908 of those numbers are in these files.</p>
+          <p>One utility model (<code>an_digits</code> = <code>2016211019182</code>) has a malformed number in the export, so its <code>an</code> is empty. Design patents (外观设计) are not included. For 0.7% of 12-digit numbers the year in the number differs from <code>fyear</code>, mostly because divisional applications keep the parent's filing date.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Reading the files</h2>
+          <span class="section-count">keep an_digits as text</span>
+        </div>
+        <div class="doc">
+          <p>The two files hold the same rows. In the CSV, read <code>an_digits</code> as text: default readers (Stata, pandas, Excel) parse it as a number and drop the leading zero of numbers issued 2000&ndash;2003 (<code>00100001</code>, <code>01128487</code>). Stata cannot read <code>.gz</code> files, so unzip the CSV first.</p>
+        </div>
+        <div class="code-block"><span class="code-comment">* Stata (after gunzip cn_process_product.csv.gz)</span>
+import delimited using cn_process_product.csv, encoding(utf-8) stringcols(2) clear
+
+<span class="code-comment"># Python (polars)</span>
+import polars as pl
+d = pl.read_parquet("cn_process_product.parquet")
+d = pl.read_csv("cn_process_product.csv.gz", schema_overrides={"an_digits": pl.Utf8})
+
+<span class="code-comment">-- DuckDB</span>
+select * from 'cn_process_product.parquet' where an = 'CN202310388858.9';</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Labels</h2>
+          <span class="section-count">from the Chinese title</span>
+        </div>
+        <div class="doc">
+          <ul>
+            <li><strong>1 process:</strong> every claimed subject the title names is a method, process, or use (方法, 工艺, 用途, 应用, or an activity noun such as 制备, 检测, 控制).</li>
+            <li><strong>0 product:</strong> every claimed subject is a thing (装置, 设备, 组合物, 材料, ...).</li>
+            <li><strong>2 both:</strong> at least one of each (X及其制备方法; 数据处理方法、装置、电子设备及存储介质).</li>
+            <li>Utility models are product by law (Patent Law art. 2).</li>
+            <li>The labels follow the convention of the title-based process measure of Tham, Baslandze, Sojli, and Liu (2026). A 系统 with no word of its own before it (方法和系统, 用于X的系统) is process, as are the heads 机构, 机制, 布置, 配置, and 架构. A 系统 with its own noun before it (控制系统) is a product.</li>
+            <li>The rules split the title into its claimed subjects, take the head of each subject, and roll the heads up. Eight inventions without a Chinese title have no label.</li>
+          </ul>
+          <p>Shares among inventions are 42.7% product, 21.8% process, and 35.5% both.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Accuracy</h2>
+          <span class="section-count">held-out tests</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Test</th><th>Sample</th><th class="num">Macro F1</th><th class="num">Accuracy</th></tr></thead>
+            <tbody>
+              <tr><td>Titles of mostly domestic filings</td><td>500 held-out titles</td><td class="num">0.998</td><td class="num">0.998</td></tr>
+              <tr><td>Titles of foreign filings, translated (CN&ndash;US patent families)</td><td>500 held-out titles</td><td class="num">0.931</td><td class="num">0.948</td></tr>
+              <tr><td>Experts' labels of the independent claims of US, EP, and AU family members</td><td>651 families</td><td class="num">0.559</td><td class="num">0.634</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc">
+          <p>Blind raters labelled the gold titles from a written codebook. The rules apply the same codebook, so the first row mainly checks the implementation. On the 251 hand-labelled US titles of the process measure's validation set, the same raters agree with the hand labels on 96&ndash;97% (kappa 0.94&ndash;0.95). Most of the remaining title errors are process titles labelled product: titles that open with a verb (优化X的脉冲序列) and rare activity nouns.</p>
+          <p>A title states what the application claimed when it was filed. Examination can drop a claim type, and in family members abroad the claims can differ. Patent-level agreement with claims-based labels is therefore lower, and it is lower still for the English titles of the same families (macro F1 0.525). Shares agree more closely than patent-level labels.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Files</h2>
+          <span class="section-count">SHA-256 checksums</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>File</th><th class="num">Size</th><th>SHA-256</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://www.dropbox.com/scl/fi/j1vl25myh7zz2x6w0dmed/cn_process_product.parquet?rlkey=e0thoi67bbavf4966g4mvcvzv&amp;dl=1">cn_process_product.parquet</a></td><td class="num">1,156,463,485</td><td class="hash">5b72603e682cf9716ab97c5e46261c9828c4ea7c3f4993d611c1864adbe3c702</td></tr>
+              <tr><td><a href="https://www.dropbox.com/scl/fi/0eh5tiab1snwi6a1ytffp/cn_process_product.csv.gz?rlkey=vz7a4vwk1avq5qdz84j13cdjs&amp;dl=1">cn_process_product.csv.gz</a></td><td class="num">1,469,605,273</td><td class="hash">921dd7f0a6d68fd3244779370fb442ce33e81a162fd0a0b38cab6c88d06fdfae</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p><strong>Leo Liu</strong></p>
+          <p>Assistant Professor of Finance</p>
+          <p>University of Technology, Sydney</p>
+          <p style="margin-top: 8px;"><a href="mailto:leo.liu@uts.edu.au">leo.liu@uts.edu.au</a></p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/leoliu0">GitHub</a>
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=6opEq1sAAAAJ">Google Scholar</a>
+          <a href="cv.pdf">CV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

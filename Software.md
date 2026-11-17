@@ -11,6 +11,11 @@ I maintain a few datasets to help other researchers and save their efforts and t
 Comprehensive, high-precision U.S. patent-to-scholarly paper linkage and dual-disclosure dataset (61.7M links, 1.29M patents, 3.74M OpenAlex papers). Extends Marx &amp; Fuegi beyond 2021 through 2026 with 97.7% twin precision.
 
 <h4>
+<a href="cn_process_product.html">Process and Product Labels for Chinese Patents</a>
+</h4>
+Process, product, or both labels for 45.9M Chinese invention and utility-model applications, read from the Chinese title and keyed by CNIPA application number (申请号).
+
+<h4>
 <a href="texres.html">TeXres</a>
 <h4/>
 A TeX distribution in a single executable, written in Rust. Compiles LaTeX with pdfLaTeX, XeLaTeX or LuaLaTeX, with the formats, packages, fonts, BibTeX and Biber built in.
