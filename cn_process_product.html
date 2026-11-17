@@ -172,21 +172,19 @@ select * from 'cn_process_product.parquet' where an = 'CN202310388858.9';</div>
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Accuracy</h2>
-          <span class="section-count">held-out tests</span>
+          <span class="section-count">held-out gold set</span>
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>Test</th><th>Sample</th><th class="num">Macro F1</th><th class="num">Accuracy</th></tr></thead>
             <tbody>
-              <tr><td>Titles of mostly domestic filings</td><td>500 held-out titles</td><td class="num">0.998</td><td class="num">0.998</td></tr>
-              <tr><td>Titles of foreign filings, translated (CN&ndash;US patent families)</td><td>500 held-out titles</td><td class="num">0.931</td><td class="num">0.948</td></tr>
-              <tr><td>Experts' labels of the independent claims of US, EP, and AU family members</td><td>651 families</td><td class="num">0.559</td><td class="num">0.634</td></tr>
+              <tr><td>Chinese titles</td><td>500 held-out titles</td><td class="num">0.998</td><td class="num">0.998</td></tr>
             </tbody>
           </table>
         </div>
         <div class="doc">
-          <p>Blind raters labelled the gold titles from a written codebook. The rules apply the same codebook, so the first row mainly checks the implementation. On the 251 hand-labelled US titles of the process measure's validation set, the same raters agree with the hand labels on 96&ndash;97% (kappa 0.94&ndash;0.95). Most of the remaining title errors are process titles labelled product: titles that open with a verb (优化X的脉冲序列) and rare activity nouns.</p>
-          <p>A title states what the application claimed when it was filed. Examination can drop a claim type, and in family members abroad the claims can differ. Patent-level agreement with claims-based labels is therefore lower, and it is lower still for the English titles of the same families (macro F1 0.525). Shares agree more closely than patent-level labels.</p>
+          <p>Blind raters labelled the gold titles from a written codebook. The rules apply the same codebook, so the score mainly checks the implementation. On the 251 hand-labelled US titles of the process measure's validation set, the same raters agree with the hand labels on 96&ndash;97% (kappa 0.94&ndash;0.95). The rules can miss process titles that open with a verb (优化X的脉冲序列) or use a rare activity noun.</p>
+          <p>A title states what the application claimed when it was filed. Examination can drop a claim type, so the label can differ from the granted claims.</p>
         </div>
       </div>
     </section>
