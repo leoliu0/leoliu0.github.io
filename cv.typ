@@ -15,7 +15,7 @@ leo.liu\@uts.edu.au |
 
 == Bio
 #chiline()
-I am an Assistant Professor of Finance at the University of Technology, Sydney. My research interests are innovation, entrepreneurship, and corporate finance. My work on innovation and entrepreneurship involves measuring innovation to study firm, industry, and economic outcomes. My recent work also examines corporate disclosure and the impact and determinants of AI innovation. My work has been published in the Journal of Financial Economics, with several papers under review at top journals, and has been presented at leading conferences including AEA, AFA, NBER, SFS Cavalcade North America, EFA, and CICIF.
+I am a Senior Lecturer in Finance at the University of Technology, Sydney. My research interests are innovation, entrepreneurship, and corporate finance. My work on innovation and entrepreneurship involves measuring innovation to study firm, industry, and economic outcomes. My recent work also examines corporate disclosure and the impact and determinants of AI innovation. My work has been published in the Journal of Financial Economics, with several papers under review at top journals, and has been presented at leading conferences including AEA, AFA, NBER, SFS Cavalcade North America, EFA, and CICIF.
 
 == Publications and Accepted Papers
 #chiline()
@@ -36,6 +36,12 @@ _Quarterly Journal of Finance (ABDC A, ABS 1, ESCI)_
 Does Common Ownership Raise Antitrust Concerns?
 
 _Journal of Corporate Finance, Volume 100, 2026, 103037 (ABDC A\*, ABS 4, SSCI)_
+
+#line(length: 100%, stroke: gray + 0.5pt)
+
+Product Scope, Product Switching, and Ownership Structure (with Tianyu Cai, Jinzhao Du, and Fariborz Moshirian)
+
+_Journal of Banking & Finance, Volume 194, January 2027, 107857 (ABDC A\*, ABS 3, SSCI)_
 
 == Working Papers
 #chiline()
@@ -60,11 +66,6 @@ _Revise & Resubmit, Review of Finance (FT50, ABDC A\*, ABS 4, SSCI)_
 Innovation Policies and Productivities (with Sheng Xu, Fariborz Moshirian and Vikram Nanda)
 
 _Resubmitted and Under Review, Management Science (UTD24, FT50, ABDC A\*, ABS 4\*, Econ Top, SSCI)_
-#line(length: 100%, stroke: gray + 0.5pt)
-
-Product Scope and Institutional Ownership
-
-_Revise and Resubmit at Journal of Banking and Finance (ABDC A\*, ABS 3, SSCI)_
 
 == Education
 #chiline()
@@ -82,8 +83,11 @@ Bachelor of Commerce
 
 == Working Experience
 #chiline()
-*University of Technology Sydney, Sydney* #h(1fr) 2022 -- current \
-Lecturer (Assistant Professor) of Finance\
+*University of Technology Sydney, Sydney* #h(1fr) 2026 -- present \
+Senior Lecturer in Finance\
+
+*University of Technology Sydney, Sydney* #h(1fr) 2022 -- 2026 \
+Lecturer in Finance\
 
 *University of New South Wales, Sydney* #h(1fr) 2021 -- 2022 \
 Associate Lecturer of Finance

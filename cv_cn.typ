@@ -15,7 +15,7 @@ leo.liu\@uts.edu.au | #link("https://leoliu0.github.io")
 
 == 个人简介
 #chiline()
-我是悉尼科技大学金融学助理教授，研究方向包括创新、创业和公司金融。我的创新与创业研究通过度量创新，考察其对企业、行业和经济结果的影响。近期研究也关注公司信息披露，以及人工智能创新的影响与决定因素。我的研究已发表于《金融经济学期刊》（Journal of Financial Economics），另有多篇论文在顶级期刊审稿中，并曾在 AEA、AFA、NBER、SFS Cavalcade North America、EFA 和 CICIF 等顶级会议上报告。
+我是悉尼科技大学金融学高级讲师，研究方向包括创新、创业和公司金融。我的创新与创业研究通过度量创新，考察其对企业、行业和经济结果的影响。近期研究也关注公司信息披露，以及人工智能创新的影响与决定因素。我的研究已发表于《金融经济学期刊》（Journal of Financial Economics），另有多篇论文在顶级期刊审稿中，并曾在 AEA、AFA、NBER、SFS Cavalcade North America、EFA 和 CICIF 等顶级会议上报告。
 
 == 发表与接收论文
 #chiline()
@@ -37,6 +37,12 @@ _《金融季刊》（Quarterly Journal of Finance，ABDC A、ABS 1、ESCI）_
 
 _《公司金融期刊》（Journal of Corporate Finance），第 100 卷，2026 年，103037（ABDC A\*、ABS 4、SSCI）_
 
+#line(length: 100%, stroke: gray + 0.5pt)
+
+产品范围、产品转换与所有权结构（合作者：Tianyu Cai、Jinzhao Du、Fariborz Moshirian）
+
+_《银行与金融期刊》（Journal of Banking & Finance），第 194 卷，2027 年 1 月，107857（ABDC A\*、ABS 3、SSCI）_
+
 == 工作论文
 #chiline()
 
@@ -55,11 +61,6 @@ _《金融评论》（Review of Finance，FT50、ABDC A\*、ABS 4、SSCI）在�
 创新政策与生产率（合作者：Sheng Xu、Fariborz Moshirian、Vikram Nanda）
 
 _《管理科学》（Management Science，UTD24、FT50、ABDC A\*、ABS 4\*、Econ Top、SSCI）在审_
-#line(length: 100%, stroke: gray + 0.5pt)
-
-产品范围与机构所有权
-
-_《银行与金融期刊》（Journal of Banking and Finance，ABDC A\*、ABS 3、SSCI）在审_
 
 == 教育背景
 #chiline()
@@ -77,8 +78,11 @@ _《银行与金融期刊》（Journal of Banking and Finance，ABDC A\*、ABS 3
 
 == 工作经历
 #chiline()
-*悉尼科技大学，悉尼* #h(1fr) 2022 -- 至今 \
-金融学讲师（助理教授）\
+*悉尼科技大学，悉尼* #h(1fr) 2026 -- 至今 \
+金融学高级讲师\
+
+*悉尼科技大学，悉尼* #h(1fr) 2022 -- 2026 \
+金融学讲师\
 
 *新南威尔士大学，悉尼* #h(1fr) 2021 -- 2022 \
 金融学副讲师
