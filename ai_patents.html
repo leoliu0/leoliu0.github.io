@@ -1685,12 +1685,12 @@
         </div>
         <ul class="main-list compact">
           <li><em>Platform Firm</em> is an LLM-classified platform business model from 10-K Item 1, proxying for data network effects.</li>
-          <li><em>Data Patent Stock</em> accumulates data-processing patents (CPC G06F, e.g., Google MapReduce, ByteDance recommendations), proxying for data assets.</li>
-          <li><em>AI Stock</em> is cumulative granted AI patent value (KPSS &xi;).</li>
-          <li><em>Ln(AI Backward Cites)</em> is log citations to other public firms&rsquo; AI patents (&gt;150 total cites), proxying for absorbed AI knowledge.</li>
+          <li><em>Data Patent Stock</em> accumulates data-processing patents (CPC G06F, e.g., Google MapReduce, ByteDance recommendations) filed through <em>t</em>, proxying for data assets.</li>
+          <li><em>AI Stock</em> is cumulative granted AI patent value (KPSS &xi;) through first-office-action year <em>t</em>+1.</li>
+          <li><em>Ln(AI Backward Cites)</em> is log citations the firm&rsquo;s patents granted in <em>t</em>+1 make to other public firms&rsquo; AI patents each with &gt;150 total cites, proxying for absorbed AI knowledge.</li>
         </ul>
         <div class="takeaway-box">Platform, data-rich, and AI-intensive incumbents earn larger five-year AI profit gains. Non-AI interactions are negative or insignificant.</div>
-        <div class="slide-src">Table 6 (1976&ndash;2016); reduced-form interactions of standardized examiner leniency (EAR) and capabilities. Patent variables (EAR, AI Stock, backward cites) share calendar year <em>t</em>+1.</div>
+        <div class="slide-src">Table 6 (1976&ndash;2016); reduced-form standardized EAR interactions (EAR dated by first-office-action year <em>t</em>+1).</div>
       </div>
     </div>
 
@@ -1877,7 +1877,7 @@
             </div>
             <ul class="main-list compact">
               <li><em>R</em> is the peer-to-own ratio of summed marginal effects, excluding elasticities (AI 0.89, non-AI 0.36); <em>&Phi;</em> scales AI spillovers by the forward-citation premium (1.525).</li>
-              <li><em>Net M</em> adds the <em>Spillsic</em> rivalry effect on peers&rsquo; total patenting (&beta; = 0.008 AI, 0.006 non-AI; both insignificant), so Net is close to Gross (+0.003 AI, +0.022 non-AI).</li>
+              <li><em>Net M</em> adds the all-patents <em>Spillsic</em> effect (Table 8 Cols. 1&ndash;2; &beta; = 0.008 AI-stock, 0.006 non-AI-stock; both insignificant), so Net &approx; Gross (+0.003 AI, +0.022 non-AI).</li>
               <li>AI&rsquo;s spillover-to-own elasticity ratio exceeds 2&times; non-AI (0.61 vs. 0.28; Backup 3).</li>
             </ul>
           </div>
@@ -2133,7 +2133,8 @@
           </table>
         </div>
         <ul class="main-list compact">
-          <li><em>R</em> and <em>R</em><sub>sic</sub> are peer-to-own marginal-effect ratios for <em>Spilltech</em> and <em>Spillsic</em>; &beta;<sub>sic</sub> is Table 8&rsquo;s <em>Spillsic</em> coefficient; &Phi; is the forward-citation premium.</li>
+          <li><em>R</em> and <em>R</em><sub>sic</sub> are peer-to-own marginal-effect ratios for <em>Spilltech</em> and <em>Spillsic</em>; &Phi; is the forward-citation premium.</li>
+          <li>&beta;<sub>sic</sub> comes from Table 8 Cols. (1)&ndash;(2) all patents (0.008 AI, 0.006 non-AI); the perpetual-inventory row uses &delta; = 0.15 estimates (&minus;0.001, &minus;0.002).</li>
           <li>In Table 8 joint Columns (3), (6), and (9), AI and non-AI peer stocks are collinear and joint coefficients do not differ statistically.</li>
         </ul>
         <div class="takeaway-box">Across positive-stock, perpetual-inventory, and post-2000 specifications, AI generates a larger patent-output externality wedge inside the public-firm panel.</div>
