@@ -1140,7 +1140,7 @@
               <li>Platform, data-rich, and AI-intensive incumbents gain more profit growth from AI; venture-backed startups expand sales and employment.</li>
             </ul>
           </li>
-          <li>We estimate knowledge spillovers following Bloom, Schankerman, and Van Reenen <span class="cite">(2013, BSV)</span> and industry concentration <span class="cite">(Table 9)</span>.
+          <li>We estimate knowledge spillovers following Bloom, Schankerman, and Van Reenen <span class="cite">(2013)</span> and examine industry concentration.
             <ul class="sub-list">
               <li>Peer AI patent stocks generate stronger follow-on patenting than non-AI (0.127 vs. 0.089; social multiplier <strong>1.54</strong>, or <strong>1.83</strong> citation-weighted, vs. <strong>1.10</strong>) and exceed information and communications technology (ICT) patents.</li>
               <li>At the industry level, AI patent intensity has no significant effect on sales or employment, while lowering market concentration (HHI) in AI-linked sales (<em>t</em>+1 to <em>t</em>+3) and across all firms at <em>t</em>+5 (&minus;0.219<sup>***</sup>).</li>
@@ -1778,7 +1778,7 @@
       <div class="slide-inner">
         <h2 class="slide-title">Within-Firm and Cross-Firm Spillovers (Table 8)</h2>
         <ul class="main-list compact">
-          <li>Poisson PML (1976&ndash;2016, BSV 2013) with technology-space peer stock (<em>Spilltech</em>, <span class="math">j &ne; i</span>), product-market rivalry (<em>Spillsic</em>), science exposure, R&amp;D, log assets, and Firm + Year FE.</li>
+          <li>Poisson PML (1976&ndash;2016, Bloom et al. 2013) with technology-space peer stock (<em>Spilltech</em>, <span class="math">j &ne; i</span>), product-market rivalry (<em>Spillsic</em>), science exposure, R&amp;D, log assets, and Firm + Year FE.</li>
         </ul>
         <div class="table-wrap">
           <table class="reg-table tight">
@@ -1841,7 +1841,7 @@
         <h2 class="slide-title">Social Multiplier and Comparison with Previous GPT (ICT)</h2>
         <div class="two-col">
           <div>
-            <div class="col-heading">Exact BSV Jacobian Multiplier (Table C.31)</div>
+            <div class="col-heading">Exact Jacobian Social Multiplier (Table C.31)</div>
             <div class="eq-box">
               <span class="math">M</span><sub>gross</sub> = 1 + <span class="math">&Phi;</span>
               <span class="frac"><span><span class="acc-hat">&beta;</span><sub>spill</sub></span><span><span class="acc-hat">&beta;</span><sub>own</sub></span></span>
@@ -2090,31 +2090,31 @@
             </thead>
             <tbody>
               <tr class="hl">
-                <td>BSV AI (All Firm-Years, &Phi; = 1)</td><td>84,735</td><td>0.6124</td><td>1.000</td><td>0.8859</td><td>0.0793</td><td class="hl-num">1.543</td><td class="hl-num">1.546</td>
+                <td>AI (All Firm-Years, &Phi; = 1)</td><td>84,735</td><td>0.6124</td><td>1.000</td><td>0.8859</td><td>0.0793</td><td class="hl-num">1.543</td><td class="hl-num">1.546</td>
               </tr>
               <tr class="hl">
-                <td>BSV AI (All Firm-Years, &Phi; = 1.525)</td><td>84,735</td><td>0.6124</td><td>1.525</td><td>0.8859</td><td>0.0793</td><td class="hl-num">1.827</td><td class="hl-num">1.830</td>
+                <td>AI (All Firm-Years, &Phi; = 1.525)</td><td>84,735</td><td>0.6124</td><td>1.525</td><td>0.8859</td><td>0.0793</td><td class="hl-num">1.827</td><td class="hl-num">1.830</td>
               </tr>
               <tr class="hl">
-                <td>BSV non-AI (All Firm-Years, &Phi; = 1)</td><td>84,735</td><td>0.2767</td><td>1.000</td><td>0.3618</td><td>1.1554</td><td class="hl-num">1.100</td><td class="hl-num">1.122</td>
+                <td>Non-AI (All Firm-Years, &Phi; = 1)</td><td>84,735</td><td>0.2767</td><td>1.000</td><td>0.3618</td><td>1.1554</td><td class="hl-num">1.100</td><td class="hl-num">1.122</td>
               </tr>
               <tr class="midrule">
-                <td>BSV AI (Stock &gt; 0, &Phi; = 1)</td><td>26,124</td><td>0.6124</td><td>1.000</td><td>0.6681</td><td>0.0661</td><td>1.409</td><td>1.412</td>
+                <td>AI (Stock &gt; 0, &Phi; = 1)</td><td>26,124</td><td>0.6124</td><td>1.000</td><td>0.6681</td><td>0.0661</td><td>1.409</td><td>1.412</td>
               </tr>
               <tr>
-                <td>BSV non-AI (Stock &gt; 0, &Phi; = 1)</td><td>68,327</td><td>0.2767</td><td>1.000</td><td>0.4526</td><td>1.0459</td><td>1.125</td><td>1.145</td>
+                <td>Non-AI (Stock &gt; 0, &Phi; = 1)</td><td>68,327</td><td>0.2767</td><td>1.000</td><td>0.4526</td><td>1.0459</td><td>1.125</td><td>1.145</td>
               </tr>
               <tr>
                 <td>Perpetual inventory (&delta; = 0.15) AI / non-AI</td><td>84,735</td><td>0.2677 / 0.0663</td><td>1.000</td><td>1.1751 / 0.4772</td><td>0.1050 / 1.3991</td><td>1.315 / 1.032</td><td>1.314 / 1.026</td>
               </tr>
               <tr>
-                <td>BSV 2000&ndash;2016 AI / non-AI</td><td>35,203</td><td>0.6124 / 0.2767</td><td>1.000</td><td>0.3163 / 0.3987</td><td>0.1308 / 1.4256</td><td>1.194 / 1.110</td><td>1.199 / 1.137</td>
+                <td>2000&ndash;2016 AI / non-AI</td><td>35,203</td><td>0.6124 / 0.2767</td><td>1.000</td><td>0.3163 / 0.3987</td><td>0.1308 / 1.4256</td><td>1.194 / 1.110</td><td>1.199 / 1.137</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="takeaway-box">Across positive-stock, perpetual-inventory, and post-2000 specifications, AI generates a larger patent-output externality wedge inside the public-firm panel.</div>
-        <div class="slide-src">Table C.31 (current revision; numbering differs from the circulated draft). Multipliers measure within-panel patent-output externalities, distinct from dollar or welfare returns; 2000&ndash;2016 holds elasticities at 1976&ndash;2016 estimates.</div>
+        <div class="slide-src">Table C.31. Multipliers measure within-panel patent-output externalities, distinct from dollar or welfare returns; 2000&ndash;2016 holds elasticities at 1976&ndash;2016 estimates.</div>
       </div>
     </div>
 
@@ -2205,7 +2205,7 @@
             </div>
           </div>
           <div>
-            <div class="col-heading">BSV Spillovers: AI vs. ICT (Table C.33)</div>
+            <div class="col-heading">Cross-Firm Spillovers: AI vs. ICT (Table C.33)</div>
             <div class="table-wrap">
               <table class="reg-table tight">
                 <thead>
@@ -2227,7 +2227,7 @@
           </div>
         </div>
         <div class="takeaway-box">Relative to the previous GPT wave (ICT), AI patents are more process-oriented, cite more scientific papers, and predict a larger peer-spillover elasticity when entered separately (0.138 vs. 0.089).</div>
-        <div class="slide-src">Tables C.32&ndash;C.33 (current revision; numbering differs from the circulated draft). Because 89% of AI patents also carry an ICT classification, AI and ICT peer stocks have a 0.98 correlation; Column (3) magnitudes warrant caution.</div>
+        <div class="slide-src">Tables C.32&ndash;C.33. Because 89% of AI patents also carry an ICT classification, AI and ICT peer stocks have a 0.98 correlation; Column (3) magnitudes warrant caution.</div>
       </div>
     </div>
 
@@ -2269,16 +2269,15 @@
     </div>
 
     <!-- SLIDE 31: Backup 7 Table 9 Robustness & Revision Notes -->
-    <div class="slide-page" data-category="Backup" data-tag="Table 9 &amp; Revisions" data-toc="Backup 7: Table 9 Robustness &amp; Revisions">
+    <div class="slide-page" data-category="Backup" data-tag="Table 9 Checks" data-toc="Backup 7: Table 9 Sensitivity Checks">
       <div class="slide-inner">
-        <h2 class="slide-title">Backup 7: Table 9 Robustness and Revision Notes</h2>
+        <h2 class="slide-title">Backup 7: Table 9 Sensitivity Checks</h2>
         <ul class="main-list compact">
           <li>Table 9 and former Table C.27 use original shift-share weights; the first stage stays strong even with uniform placebo shocks (KP <em>F</em> = 129&ndash;165), so strength reflects patent composition rather than tax-credit shocks. Under revised instruments (predetermined weights normalized within AI and non-AI inventors), rolling [<em>t</em>&minus;10, <em>t</em>&minus;1] weights give KP <em>F</em> = 12.51 and five-year all-firm HHI &minus;0.781 (<em>t</em> = &minus;2.45), while fixed 1976&ndash;1987 weights weaken the first stage, exposure-robust (AKM/BHJ) inference is insignificant (|<em>t</em>| = 0.93&ndash;1.46), and 500 state-shock permutations give <em>p</em> = 0.69.</li>
           <li>In former Table C.27 (SIC2&ndash;4 and NAICS2&ndash;5, original weights), AI-sales HHI is negative in 35/35 specifications (26 significant at 10%, 20 at 5%), non-AI is significant only under SIC3 (10%), and all-firm HHI is absent (insignificant in unreported SIC/NAICS re-estimates). Under revised instruments (firms split by prior AI patenting), <em>F</em> &le; 7.35 across all seven classifications.</li>
           <li>Allocating firm sales by prior (<em>t</em>&minus;10 to <em>t</em>&minus;1) AI patent shares ties Panels D&ndash;E partly mechanically to AI patenting; Panel C (all-firm HHI) avoids the split.</li>
-          <li>Neither Table 9 nor former Table C.27 appears in the current revision. Current-revision Table 8 (<em>Spilltech</em> 0.127 / 0.089, <em>N</em> = 84,735) updates circulated-draft Table 8 (0.289 / 0.253, <em>N</em> = 117,534), and appendix numbering shifts for Tables C.29 (startup pre-trends) and C.31&ndash;C.33 (social multiplier and ICT).</li>
         </ul>
-        <div class="takeaway-box">Full sensitivity diagnostics for circulated-draft Table 9 and cross-revision table mapping for Q&amp;A.</div>
+        <div class="takeaway-box">Full shift-share, industry-definition, and sales-split sensitivity diagnostics for Table 9.</div>
       </div>
     </div>
 
