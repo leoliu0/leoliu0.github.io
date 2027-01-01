@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why I Built fixreg: reghdfe and fixest Results in a Fraction of the Time — Leo Liu</title>
+  <meta name="description" content="reghdfe is the standard for fixed-effects regressions in Stata, but it is slow on large panels, and fixest and pyfixest give slightly different numbers. fixreg is one Rust engine with Stata, R and Python front ends that reproduce reghdfe, fixest and pyfixest, and it was the fastest package in every model I timed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .post-header {
+      position: static;
+      margin-bottom: 40px;
+    }
+    .post-meta {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--ink-faint);
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .post-tag {
+      background: var(--green-tint);
+      color: var(--green-deep);
+      border: 1px solid var(--line-strong);
+      padding: 2px 8px;
+      border-radius: var(--radius);
+      font-weight: 500;
+    }
+    .post-body {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .post-body h2 {
+      margin-top: 48px;
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .post-body h3 {
+      margin-top: 32px;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .post-body p {
+      margin-bottom: 20px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+    .post-body ul, .post-body ol {
+      margin-bottom: 24px;
+      padding-left: 24px;
+    }
+    .post-body li {
+      margin-bottom: 8px;
+      color: var(--ink-soft);
+    }
+    .post-body blockquote {
+      border-left: 3px solid var(--green);
+      background: var(--bg-sunken);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 28px 0;
+      font-style: italic;
+      color: var(--ink);
+    }
+    .post-body pre {
+      background: #181b18;
+      color: #e6e8e6;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 24px 0;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .post-body code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-sunken);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .post-body pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+    .post-body pre .comment {
+      color: #8b949e;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 28px 0;
+    }
+    .benchmark-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .benchmark-table.compact {
+      font-size: 0.86rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    .benchmark-table.compact th, .benchmark-table.compact td {
+      padding: 8px 8px;
+    }
+    .benchmark-table.compact td:first-child {
+      min-width: 150px;
+    }
+    .benchmark-table td.num, .benchmark-table th.num {
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .benchmark-table th {
+      background: var(--bg-sunken);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+    .benchmark-table tr:hover {
+      background: rgba(26, 127, 55, 0.02);
+    }
+    .highlight-cell {
+      color: var(--green-deep);
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    .mult {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.95em;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .table-note {
+      font-size: 0.88rem;
+      color: var(--ink-faint);
+      margin-top: -12px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--ink-faint);
+      text-decoration: none;
+      margin-bottom: 24px;
+    }
+    .back-link:hover {
+      color: var(--green);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="nav-brand">Leo Liu</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="teaching.html">Teaching</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <article class="post-body">
+          <a href="blog.html" class="back-link">&larr; Back to articles</a>
+
+          <header class="post-header">
+            <h1 style="font-size: 2.2rem; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.02em;">Why I Built fixreg: reghdfe and fixest Results in a Fraction of the Time</h1>
+            <div class="post-meta">
+              <span>October 2026, updated January 2027</span>
+              <span>&bull;</span>
+              <span>10 min read</span>
+              <span>&bull;</span>
+              <span class="post-tag">fixreg</span>
+              <span class="post-tag">Econometrics</span>
+              <span class="post-tag">Rust</span>
+            </div>
+          </header>
+
+          <p>I run <code>reghdfe</code> almost every day. It is the standard tool for regressions with high-dimensional fixed effects in Stata, and together with <code>ivreghdfe</code> and <code>ppmlhdfe</code> it has shaped how a generation of empirical papers in economics and finance is written.</p>
+
+          <p><strong>But my datasets kept growing, and reghdfe did not keep up.</strong></p>
+
+          <p>On 10 million observations with individual, firm and year effects, one regression takes half a minute. A Poisson model with <code>ppmlhdfe</code> takes four minutes. On some panels, <code>reghdfe</code> does not finish within fifteen. When a paper needs dozens of specifications, robustness checks and subsamples, that adds up to days of waiting.</p>
+
+          <p><a href="https://lrberge.github.io/fixest/">fixest</a> in R and <a href="https://github.com/py-econometrics/pyfixest">pyfixest</a> in Python are much faster. But moving to them means switching languages, and the numbers do not quite match. Each package has its own rules for dropping singleton observations, counting the degrees of freedom absorbed by the fixed effects, and correcting the standard errors. The same model can give different samples and standard errors in Stata, R and Python, and a project that uses all three has to reconcile them.</p>
+
+          <p>So I built <a href="https://github.com/leoliu0/fixreg"><strong>fixreg</strong></a>: one estimation engine written in Rust, with Stata, R and Python front ends. Each front end reproduces the package its users already know, and in my benchmarks each one is faster than the package it replaces.</p>
+
+          <h2>1. One Engine, Three Front Ends</h2>
+
+          <p>Each front end follows the syntax, defaults, small-sample corrections and output of the package it mirrors:</p>
+
+          <div class="table-wrap">
+            <table class="benchmark-table">
+              <thead>
+                <tr>
+                  <th>Front end</th>
+                  <th>Commands</th>
+                  <th>Reproduces</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Stata 16+</strong></td>
+                  <td><code>fixreg</code>, <code>fixppml</code>, <code>fixlogit</code></td>
+                  <td>reghdfe 6.13.1, ivreghdfe 1.1.4, ppmlhdfe 2.3.3, <code>logit</code> with fixed-effect dummies</td>
+                </tr>
+                <tr>
+                  <td><strong>R 4.2+</strong></td>
+                  <td><code>fixreg::feols</code>, <code>fepois</code>, <code>feglm</code></td>
+                  <td>fixest 0.14.2</td>
+                </tr>
+                <tr>
+                  <td><strong>Python 3.10+</strong></td>
+                  <td><code>fixreg.feols</code>, <code>fepois</code>, <code>feglm</code></td>
+                  <td>pyfixest 0.60.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Existing code usually needs only a different command name:</p>
+
+          <pre><code><span class="comment">* Stata</span>
+reghdfe y x1 x2, absorb(firm year) cluster(firm)
+fixreg  y x1 x2, absorb(firm year) cluster(firm)
+
+<span class="comment"># R</span>
+fixest::feols(y ~ x1 + x2 | firm + year, df, cluster = ~firm)
+fixreg::feols(y ~ x1 + x2 | firm + year, df, cluster = ~firm)
+
+<span class="comment"># Python</span>
+pyfixest.feols("y ~ x1 + x2 | firm + year", data=df, vcov={"CRV1": "firm"})
+fixreg.feols("y ~ x1 + x2 | firm + year", data=df, vcov={"CRV1": "firm"})</code></pre>
+
+          <p>All three cover OLS, IV/2SLS, Poisson and logit with any number of fixed effects, interactions of fixed effects, varying slopes (such as firm-specific trends) and weights. Since the first version of this post, the list of standard errors has grown: besides iid, robust and multi-way clustered ones there are now HC2 and HC3, the cluster jackknife (CRV3), Newey&ndash;West, Driscoll&ndash;Kraay and Conley, and the pairs, cluster and wild bootstrap. Logit models also have bias corrections for the incidental parameter problem, and average partial effects. Not every estimator has every option; the help files say which.</p>
+
+          <h2>2. Why Fixed-Effects Regressions Are Slow</h2>
+
+          <p>With millions of fixed-effect levels, the dummy variables cannot be formed. Instead, the outcome and each regressor are residualized on the fixed effects (the Frisch&ndash;Waugh&ndash;Lovell theorem), and the coefficients are estimated from the residuals. Each residualization is a linear system with one unknown per fixed-effect level: millions of unknowns, one system per variable. Poisson and logit models solve these systems again at every iteration.</p>
+
+          <p>The usual method is alternating projections: demean by individual, then by firm, then by year, and repeat until nothing changes. This converges in a few sweeps when the fixed effects are well connected, for example when many workers move between firms. It slows to a crawl when they are not, as in matched employer&ndash;employee data with little mobility. Every sweep is a full pass over the data.</p>
+
+          <h2>3. How fixreg Solves It</h2>
+
+          <p>fixreg starts from the linear algebra of the problem instead of from the algorithm. Four ideas do most of the work.</p>
+
+          <h3>A. Work on cells, not observations</h3>
+          <p>The system depends on the data only through the <em>cells</em>: the distinct combinations of fixed-effect levels that occur, their weights, and the sums of each variable within them. fixreg sorts the observations by cell once. After that, every solver iteration is one pass over the cells, with all variables processed together. The observations are read again only at the end, to subtract the fitted fixed effects. With state and year effects on individual-level data, there are far fewer cells than observations.</p>
+
+          <h3>B. Eliminate the largest fixed effect exactly</h3>
+          <p>The part of the system that belongs to one set of fixed effects is diagonal, so it can be solved in closed form. fixreg eliminates the fixed effect with the most levels, usually individuals or workers, and iterates only on the rest. With two fixed effects, what remains is a graph Laplacian, a matrix whose structure is well understood.</p>
+
+          <h3>C. A solver that watches itself</h3>
+          <p>The remaining system is solved by preconditioned conjugate gradient, for all variables at once. After a few iterations, fixreg measures how fast each variable converges and projects the remaining work. When iterating would be slow, it factors the system exactly (sparse Cholesky) or approximately, with the approximate Cholesky methods developed for graph Laplacians (Kyng and Sachdeva). The solve then needs only a few more steps. Run time therefore depends much less on how well connected the data are, which is where alternating projections struggle most.</p>
+
+          <h3>D. Parallel, and deterministic</h3>
+          <p>Every pass is parallel over observations or cells, not over variables, so a regression with one regressor still uses every core. Sums are taken over fixed chunks and combined in a fixed order, so on a given computer the estimates are bit-for-bit identical whatever the number of threads. Between different processors, the last digits can differ.</p>
+
+          <p>For Poisson and logit, only the weights change between iterations. The cell structure is built once, and each iteration starts from the previous fixed effects.</p>
+
+          <h2>4. Benchmarks</h2>
+
+          <p>Seconds per estimation with 1 million observations on four processor cores (AMD Ryzen 9 9950X3D2), data in memory, best of five timed runs (a single one for the slowest models). The data are the benchmark panels of fixest and pyfixest: individuals over 10 years, with firms assigned at random or, in the &ldquo;difficult&rdquo; rows, cyclically, which is hard for iterative solvers.</p>
+
+          <div class="table-wrap">
+            <table class="benchmark-table compact">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">fixreg</th>
+                  <th class="num">fereg</th>
+                  <th class="num">xhdfe</th>
+                  <th class="num">reghdfe<br>family</th>
+                  <th class="num">fixest</th>
+                  <th class="num">py&shy;fixest</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>OLS, 2 FEs</td>
+                  <td class="num highlight-cell">0.005</td><td class="num">0.052<span class="mult">10&times;</span></td><td class="num">0.162<span class="mult">32&times;</span></td><td class="num">1.16<span class="mult">230&times;</span></td><td class="num">0.045<span class="mult">9.0&times;</span></td><td class="num">0.153<span class="mult">31&times;</span></td>
+                </tr>
+                <tr>
+                  <td>OLS, 3 FEs</td>
+                  <td class="num highlight-cell">0.012</td><td class="num">0.070<span class="mult">5.8&times;</span></td><td class="num">0.142<span class="mult">12&times;</span></td><td class="num">2.70<span class="mult">230&times;</span></td><td class="num">0.063<span class="mult">5.2&times;</span></td><td class="num">0.181<span class="mult">15&times;</span></td>
+                </tr>
+                <tr>
+                  <td>OLS, 3 FEs, 10 regressors</td>
+                  <td class="num highlight-cell">0.026</td><td class="num">0.164<span class="mult">6.3&times;</span></td><td class="num">0.591<span class="mult">23&times;</span></td><td class="num">4.38<span class="mult">170&times;</span></td><td class="num">0.197<span class="mult">7.6&times;</span></td><td class="num">0.337<span class="mult">13&times;</span></td>
+                </tr>
+                <tr>
+                  <td>OLS, 3 FEs, difficult</td>
+                  <td class="num highlight-cell">0.040</td><td class="num">0.273<span class="mult">6.8&times;</span></td><td class="num">1.57<span class="mult">39&times;</span></td><td class="num">19<span class="mult">470&times;</span></td><td class="num">1.33<span class="mult">33&times;</span></td><td class="num">0.356<span class="mult">8.9&times;</span></td>
+                </tr>
+                <tr>
+                  <td>OLS, 2 FEs, slopes by firm</td>
+                  <td class="num highlight-cell">0.043</td><td class="num">0.258<span class="mult">6.0&times;</span></td><td class="num">0.241<span class="mult">5.6&times;</span></td><td class="num">3.15<span class="mult">73&times;</span></td><td class="num">0.097<span class="mult">2.3&times;</span></td><td class="num">&mdash;</td>
+                </tr>
+                <tr>
+                  <td>IV, 3 FEs</td>
+                  <td class="num highlight-cell">0.030</td><td class="num">&mdash;</td><td class="num">0.284<span class="mult">9.5&times;</span></td><td class="num">3.62<span class="mult">120&times;</span></td><td class="num">0.204<span class="mult">6.8&times;</span></td><td class="num">0.458<span class="mult">15&times;</span></td>
+                </tr>
+                <tr>
+                  <td>Poisson, 3 FEs</td>
+                  <td class="num highlight-cell">0.032</td><td class="num">3.03<span class="mult">95&times;</span></td><td class="num">&mdash;</td><td class="num">10<span class="mult">330&times;</span></td><td class="num">0.952<span class="mult">30&times;</span></td><td class="num">2.71<span class="mult">85&times;</span></td>
+                </tr>
+                <tr>
+                  <td>Poisson, 3 FEs, difficult</td>
+                  <td class="num highlight-cell">0.033</td><td class="num">7.01<span class="mult">210&times;</span></td><td class="num">&mdash;</td><td class="num">151<span class="mult">4,600&times;</span></td><td class="num">38<span class="mult">1,100&times;</span></td><td class="num">6.02<span class="mult">180&times;</span></td>
+                </tr>
+                <tr>
+                  <td>Logit, 3 FEs</td>
+                  <td class="num highlight-cell">0.086</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.479<span class="mult">5.6&times;</span></td><td class="num">1.81<span class="mult">21&times;</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Green multiples: how many times as fast fixreg is. fixreg is the Stata command here; the Python package takes 0.01 to 0.2 seconds on these models, and the R package was not part of this comparison. &ldquo;fereg&rdquo;: Johannes Schmieder&rsquo;s Stata package, version 0.6.8. &ldquo;reghdfe family&rdquo;: reghdfe for OLS, ivreghdfe for IV, ppmlhdfe for Poisson. pyfixest: the faster of its two solvers (MAP and LSMR). Poisson and IV with robust standard errors. &mdash;: no such estimator.</p>
+
+          <p>I timed twelve models, of which the table shows nine. fixreg is at least twice as fast as the next package in every one of them. The coefficients agree across all packages, and the standard errors across the Stata packages.</p>
+
+          <p>The gap is widest where it hurts most:</p>
+
+          <blockquote>
+            On the difficult panel, a Poisson model with three fixed effects takes ppmlhdfe two and a half minutes and fixest 38 seconds. fixreg takes 0.03 seconds.
+          </blockquote>
+
+          <p>For larger data there is an older and bigger grid, run in October with version 0.3.0: 273 configurations with up to 10 million observations on 16 threads. With 10 million observations and three fixed effects, OLS took 0.3 seconds in fixreg, 1.3 in fixest, 2.6 in pyfixest and 31 in reghdfe. On the difficult panel of that size, it took 0.4 seconds in fixreg and 36 in fixest, and reghdfe did not finish in 15 minutes. fixreg was faster than every package in the grid (reghdfe, ivreghdfe, ppmlhdfe, xhdfe, fixest and pyfixest) in all 273. Schmieder&rsquo;s fereg was not part of it.</p>
+
+          <p>These are my own benchmarks of my own package, so please check them. The <a href="https://github.com/leoliu0/fixreg/tree/main/bench">repository</a> has the code, the data generators, all timings and the versions used.</p>
+
+          <h2>5. Fast Is Not Enough</h2>
+
+          <p>A fast wrong number is worse than a slow right one, and fixreg has produced wrong numbers. In December I found two bugs in <code>fixppml</code>, the Poisson command:</p>
+
+          <ul>
+            <li><strong>Observations dropped by mistake (all versions before 0.6.4).</strong> In a Poisson model, some observations with a zero outcome can be &ldquo;separated&rdquo;: the model fits them perfectly, and they have to leave the sample. The check that looks for them was too generous. On one real panel it dropped 1,786 of 58,762 observations too many, and the coefficient came out as &minus;0.000407 instead of &minus;0.000514, without a warning.</li>
+            <li><strong>Wrong coefficients (0.6.0 to 0.6.2 only).</strong> When the optimizer had to shorten a step, the reported coefficient could be far off, although the fit and the standard errors were right. This one also affected Poisson models in Python and R.</li>
+          </ul>
+
+          <p>If you estimated Poisson models with any of these versions, please update. Then rerun every Poisson model from 0.6.0, 0.6.1 and 0.6.2. In Stata, also rerun every Poisson model with <code>e(num_separated)</code> above zero. Python runs the faulty check only on request, with <code>separation_check=["ir"]</code>, and R does not use it.</p>
+
+          <p>Both bugs had passed every test I had, because no test contained such a case. So I changed the estimator and the tests:</p>
+
+          <ul>
+            <li><strong>No observation is dropped as separated without proof.</strong> If a sample cannot be settled, <code>fixppml</code> keeps the observations and says so.</li>
+            <li><strong>Every Poisson and logit fit is checked before it is reported:</strong> that it is at the maximum of the likelihood, and that the coefficients belong to that maximum. A fit that fails goes on with more iterations, and if that does not help, you get a warning or an error.</li>
+            <li><strong>Real data, and an independent referee.</strong> New scripts draw thousands of models from real datasets. A separate program, which shares no code with fixreg, works out the right sample, coefficients and standard errors for each one and compares. The same models also run through reghdfe, ivreghdfe, ppmlhdfe and <code>logit</code>.</li>
+          </ul>
+
+          <p>Version 0.6.4 also fixes several rarer problems, such as standard errors of nearly collinear regressors. The <a href="https://github.com/leoliu0/fixreg/releases/tag/v0.6.4">release notes</a> list all of them.</p>
+
+          <h2>6. Installing fixreg</h2>
+
+          <p>fixreg is open source under the MIT license. The Stata package includes binaries for Linux, macOS (Apple Silicon and Intel) and Windows:</p>
+
+          <pre><code>net install fixreg, from("https://leoliu0.github.io/fixreg/stata") replace
+
+fixreg y x1 (x2 = z), absorb(firm year) vce(robust)
+fixppml trade dist, absorb(exporter#year importer#year) cluster(pair)
+fixlogit default x1, absorb(firm year)</code></pre>
+
+          <p>The Python package is now on <a href="https://pypi.org/project/fixreg/">PyPI</a>, with wheels for CPython 3.10&ndash;3.14 on Linux, macOS and Windows. Data can be pandas or polars:</p>
+
+          <pre><code>pip install fixreg</code></pre>
+
+          <p>In R, the source package builds with Rust installed (<code>cargo</code> and <code>rustc</code> 1.89 or newer); binaries for macOS and Windows are on the <a href="https://github.com/leoliu0/fixreg/releases/tag/v0.6.4">release page</a>:</p>
+
+          <pre><code>install.packages("https://github.com/leoliu0/fixreg/releases/download/v0.6.4/fixreg_0.6.4.tar.gz",
+                 repos = NULL, type = "source")</code></pre>
+
+          <h2>7. What Is Not There Yet</h2>
+
+          <p>fixreg covers the models that most applied work runs every day. The reference packages offer more. Not implemented here: probit; LIML and GMM for IV models; reghdfe&rsquo;s group fixed effects (<code>individual()</code> and <code>group()</code>); pyfixest&rsquo;s randomization inference, decomposition and difference-in-differences helpers; and fixest&rsquo;s panel lag operators. The help files and the READMEs of the <a href="https://github.com/leoliu0/fixreg/blob/main/python/README.md">Python</a> and <a href="https://github.com/leoliu0/fixreg/blob/main/r/fixreg/README.md">R</a> packages have the details.</p>
+
+          <p>The solver also stops on its own criterion: when the estimated relative error of each residualized variable falls below 10<sup>&minus;8</sup>. Results therefore agree with reghdfe, fixest and pyfixest to numerical precision, not bit for bit. In a few places fixreg differs on purpose, and the help files list them.</p>
+
+          <p>fixreg would not exist without the packages it reproduces. reghdfe and ppmlhdfe (Sergio Correia and coauthors), fixest (Laurent Berg&eacute;) and pyfixest (the pyfixest team) define what users expect from these models; fixreg only tries to get there faster.</p>
+
+          <div style="background: var(--bg-sunken); border: 1px solid var(--line); border-left: 3px solid var(--green); border-radius: var(--radius); padding: 18px 22px; margin: 32px 0;">
+            <h3 style="margin-top: 0; margin-bottom: 8px; font-size: 1.1rem; color: var(--ink);">Try It on Your Data and File Issues</h3>
+            <p style="margin-bottom: 0; font-size: 0.95rem; color: var(--ink-soft);">
+              If a model gives a different sample, coefficient or standard error than reghdfe, fixest or pyfixest, and the help files do not explain why, I want to know. Please open an issue with a small example at <a href="https://github.com/leoliu0/fixreg/issues" style="color: var(--green); font-weight: 600;">github.com/leoliu0/fixreg/issues</a>.
+            </p>
+          </div>
+          <hr style="margin: 40px 0; border: none; border-top: 1px solid var(--line);">
+
+          <p>The project is on GitHub: <a href="https://github.com/leoliu0/fixreg" style="color: var(--green); font-weight: 600;">github.com/leoliu0/fixreg</a>. If it saves you time, starring the repo helps others find it.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer style="margin-top: 60px; padding: 40px 0; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-faint);">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <p>&copy; 2026 Leo Liu. All rights reserved.</p>
+      <div style="display: flex; gap: 16px;">
+        <a href="index.html" style="color: inherit; text-decoration: none;">Home</a>
+        <a href="software.html" style="color: inherit; text-decoration: none;">Software</a>
+        <a href="blog.html" style="color: inherit; text-decoration: none;">Blog</a>
+        <a href="https://github.com/leoliu0" style="color: inherit; text-decoration: none;">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
