@@ -1524,7 +1524,8 @@
         <h2 class="slide-title">Identification: Patent Examiner Leniency IV</h2>
         <ul class="main-list compact">
           <li>Quasi-random examiner assignment instruments <strong>marginal patent grants</strong> <span class="cite">(Farre-Mensa et al. 2020)</span>.</li>
-          <li>For each filing, examiner approval rate (<span class="math-rm">EAR</span>) is the examiner&rsquo;s prior grant share, summed over applications with a first rejection (else publication) in <em>t</em>+1 (denoted <em>t</em> below).</li>
+          <li>For each application, examiner approval rate (<span class="math-rm">EAR</span>) is the assigned examiner&rsquo;s share of prior reviewed applications granted.</li>
+          <li>We sum <span class="math-rm">EAR</span> and <em>N</em>(Apps) (not asset-scaled, then standardized; &theta; is asset-scaled), using first rejection year (else issue or publication year) <em>t</em>+1 for firm-year <em>t</em>.</li>
         </ul>
         <div class="eq-box">
           <div><span class="math">&theta;<sup>k</sup><sub>i,t</sub></span> = <span class="math">&pi;</span><sub>0</sub> + <span class="math">&pi;</span><sub>1</sub> <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> + <span class="math">&pi;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&gamma;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">u<sub>i,t</sub></span></div>
@@ -1686,11 +1687,11 @@
         <ul class="main-list compact">
           <li><em>Platform Firm</em> is an LLM-classified platform business model from 10-K Item 1, proxying for data network effects.</li>
           <li><em>Data Patent Stock</em> accumulates data-processing patents (CPC G06F, e.g., Google MapReduce, ByteDance recommendations) filed through <em>t</em>, proxying for data assets.</li>
-          <li><em>AI Stock</em> is cumulative granted AI patent value (KPSS &xi;) through <em>t</em>+1.</li>
+          <li><em>AI Stock</em> is cumulative granted AI value (KPSS &xi;) through first rejection year (else issue or publication year) <em>t</em>+1.</li>
           <li><em>Ln(AI Backward Cites)</em> is log citations the firm&rsquo;s patents granted in <em>t</em>+1 make to other public firms&rsquo; AI patents each with &gt;150 total cites, proxying for absorbed AI knowledge.</li>
         </ul>
         <div class="takeaway-box">Platform, data-rich, and AI-intensive incumbents earn larger five-year AI profit gains. Non-AI interactions are negative or insignificant.</div>
-        <div class="slide-src">Table 6 (1976&ndash;2016); reduced-form interactions using unscaled summed EAR. EAR and AI Stock use first rejection year, else publication year (<em>t</em>+1).</div>
+        <div class="slide-src">Table 6 (1976&ndash;2016); reduced-form interactions using summed EAR (not divided by assets), standardized.</div>
       </div>
     </div>
 
