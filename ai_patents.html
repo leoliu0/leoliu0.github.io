@@ -1143,7 +1143,7 @@
           <li>Knowledge spillovers <span class="cite">(Bloom et al. 2013)</span> and concentration.
             <ul class="sub-list">
               <li>AI multiplier exceeds non-AI (<strong>1.54</strong> vs. <strong>1.10</strong>; <strong>1.83</strong> citation-weighted), with stronger peer spillovers than ICT.</li>
-              <li>AI intensity is associated with lower HHI in AI sales (<em>t</em>+1 to <em>t</em>+3) and all firms (<em>t</em>+5, &minus;0.219<sup>***</sup>).</li>
+              <li>AI intensity is associated with lower sales concentration (HHI) in AI sales (<em>t</em>+1 to <em>t</em>+3) and all firms (<em>t</em>+5, &minus;0.219<sup>***</sup>).</li>
             </ul>
           </li>
         </ul>
@@ -1302,7 +1302,7 @@
         </div>
         <ul class="main-list compact">
           <li><em>Exploitative</em> is text similarity to the firm&rsquo;s technology base (patents it previously cited, excluding its own), adjusted for specialization and firm traits; higher means refining known capabilities.</li>
-          <li><em>Process</em> equals 1 if patent-title text indicates internal operations (workflows, data processing) rather than a new product; USPTO/WIPO guidelines require titles to reflect the main claim <span class="cite">(Baslandze et al. 2025)</span>.</li>
+          <li><em>Process</em> equals 1 if patent-title text indicates internal operations (workflows, data processing) rather than a new product; USPTO/WIPO guidelines require titles to reflect the main claim <span class="cite">(Tham et al. 2026)</span>.</li>
           <li><em>Specialization</em> is the concentration (HHI) of IPC4 technology classes among prior patents cited (higher values mean a narrower knowledge base).</li>
           <li><em>Development Time</em> is the interval from the most recent cited patent&rsquo;s grant date (project start proxy) to the focal patent&rsquo;s filing date (completion).</li>
         </ul>
@@ -1366,7 +1366,8 @@
         <ul class="main-list compact">
           <li><em>Generality</em> is dispersion (1 &minus; HHI) across citing IPC4 classes. <em>Ln(&xi;)</em> is the patent&rsquo;s dollar value inferred from the stock-price reaction to its grant (KPSS).</li>
           <li><em>BK10</em> flags the top 10% of patents by forward-to-backward text similarity, unlike past patents yet similar to later ones <span class="cite">(Kelly et al. 2021)</span>.</li>
-          <li><em>Recombination</em> flags an IPC-group pair never combined in earlier patents; <em>Knowledge Origins</em> flags a never-before-seen pair with its citations; <em>Basic Science</em> counts cited papers.</li>
+          <li><em>Recombination</em> flags an IPC-group pair never combined in earlier patents; <em>Knowledge Origins</em> flags a first-ever pairing of the patent&rsquo;s IPC group with a cited patent&rsquo;s IPC group.</li>
+          <li><em>Basic Science</em> counts cited scientific papers.</li>
           <li>AI earns 52.5% more citations (85.4% external) and is 9.5 pp more likely to be a breakthrough, with no KPSS value premium (Backup 4).</li>
           <li>Novelty comes from basic science (53.0% vs. 28.0% cite AI papers), not from new IPC-group combinations or knowledge origins.</li>
           <li>NVIDIA CUDA illustrates this generality, moving from gaming GPUs to machine learning and scientific computing.</li>
@@ -1686,7 +1687,7 @@
           <li><em>Platform Firm</em> is an LLM-classified platform business model from 10-K Item 1, proxying for data network effects.</li>
           <li><em>Data Patent Stock</em> accumulates data-processing patents (CPC G06F, e.g., Google MapReduce, ByteDance recommendations), proxying for data assets.</li>
           <li><em>AI Stock</em> is cumulative granted AI patent value (KPSS &xi;).</li>
-          <li><em>Ln(AI Backward Cites)</em> is log same-year citations to other public firms&rsquo; highly cited AI patents (&gt;150 cites), proxying for absorbed AI knowledge.</li>
+          <li><em>Ln(AI Backward Cites)</em> is log citations made by patents granted in <em>t</em>+1 to other public firms&rsquo; AI patents (&gt;150 total cites), proxying for absorbed AI knowledge.</li>
         </ul>
         <div class="takeaway-box">Platform, data-rich, and AI-intensive incumbents earn larger five-year AI profit gains. Non-AI interactions are negative or insignificant.</div>
         <div class="slide-src">Table 6 (1976&ndash;2016); reduced-form interactions of standardized examiner leniency (EAR) and firm capabilities.</div>
@@ -1876,7 +1877,8 @@
             </div>
             <ul class="main-list compact">
               <li><em>R</em> is the peer-to-own ratio of summed marginal effects, excluding elasticities (AI 0.89, non-AI 0.36); <em>&Phi;</em> scales AI spillovers by the forward-citation premium (1.525).</li>
-              <li><em>Net M</em> adds product-market rivalry, (<span class="acc-hat">&beta;</span><sub>sic</sub>/<span class="acc-hat">&beta;</span><sub>own</sub>)&middot;<em>R</em><sub>sic</sub>; AI&rsquo;s spillover-to-own elasticity ratio exceeds 2&times; non-AI (0.61 vs. 0.28; Backup 3).</li>
+              <li><em>Net M</em> adds the product-market rivalry (<em>Spillsic</em>) effect on peers&rsquo; total patenting, near zero (&beta; = 0.008, insignificant), so Net &approx; Gross.</li>
+              <li>AI&rsquo;s spillover-to-own elasticity ratio exceeds 2&times; non-AI (0.61 vs. 0.28; Backup 3).</li>
             </ul>
           </div>
           <div>
@@ -1949,7 +1951,7 @@
           </table>
         </div>
         <ul class="main-list compact">
-          <li><em>HHI</em> is the Herfindahl&ndash;Hirschman sales-concentration index; each firm&rsquo;s sales split into <em>AI</em> and <em>Non-AI</em> by its <em>t</em>&minus;10 to <em>t</em>&minus;1 mean AI patent share.</li>
+          <li><em>HHI</em> is the Herfindahl&ndash;Hirschman sales-concentration index; each firm&rsquo;s sales split into <em>AI</em> and <em>Non-AI</em> by the AI share of its patents filed from <em>t</em>&minus;10 to <em>t</em>&minus;1.</li>
         </ul>
         <div class="takeaway-box">No significant sales/employment link; lower HHI in AI sales (<em>t</em>+1 to <em>t</em>+3) and all firms (<em>t</em>+5, &minus;0.219<sup>***</sup>).</div>
         <div class="slide-src">Table 9 (1988&ndash;2016), industry-clustered SEs; initial sales, employment, and HHI controls. Additional checks in Backup 7.</div>
