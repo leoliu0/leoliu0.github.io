@@ -1109,12 +1109,12 @@
       <div class="slide-inner">
         <h2 class="slide-title">Motivation</h2>
         <ul class="main-list">
-          <li>Innovation drives long-run growth (<span class="cite">Solow 1957; Romer 1990; Aghion and Howitt 1992; Kogan et al. 2017</span>). AI is widely seen as the next growth engine and attracts heavy private and public funding ($109.1B U.S. private AI in 2024, <span class="cite">Stanford AI Index 2025</span>; major U.S. and Chinese AI and chip programs).</li>
+          <li>Innovation drives long-run growth (<span class="cite">Solow 1957; Romer 1990; Aghion and Howitt 1992; Kogan et al. 2017</span>). AI is widely seen as the next growth engine and attracts heavy private and public funding ($109.1B in U.S. private AI investment in 2024, <span class="cite">Stanford AI Index 2025</span>; major U.S. and Chinese AI and chip programs).</li>
           <li>How AI innovation relates to growth and the global economy remains open, as prior work focuses on <em>AI adoption</em> (<span class="cite">Babina et al. 2024; Czarnitzki et al. 2023</span>) rather than <em>AI invention</em>.</li>
           <li>We study three inter-related questions using U.S. patents (1976&ndash;2016)
             <ul class="sub-list">
               <li>Firms&rsquo; AI innovation strategy (patent characteristics).</li>
-              <li>Firm growth in public firms and VC-backed startups.</li>
+              <li>Firm growth in public firms and venture-backed startups.</li>
               <li>Knowledge spillovers and market concentration.</li>
             </ul>
           </li>
@@ -1128,22 +1128,22 @@
       <div class="slide-inner">
         <h2 class="slide-title">Preview of Findings</h2>
         <ul class="main-list">
-          <li>We measure patent traits using the USPTO AIPD <span class="cite">(1976&ndash;2016)</span>.
+          <li>We measure patent traits using the USPTO AI Patent Dataset <span class="cite">(AIPD, 1976&ndash;2016)</span>.
             <ul class="sub-list">
-              <li>At development, AI patents are more exploitative, process-oriented (+8.2 pp), specialized, and 6.4% faster (within firm, class, and year).</li>
-              <li>Downstream, they earn over 50% more forward citations (85% outside the firm) and draw closely on basic science, with no per-patent value premium.</li>
+              <li>At development, AI patents build more closely on existing firm knowledge (exploitative), target internal processes (+8.2 pp), draw from narrower technology fields, and take 6.4% less time to develop (within firm, technology class, and year).</li>
+              <li>Downstream, they earn over 50% more forward citations (85% outside the firm) and draw closely on basic science, with no per-patent market value premium.</li>
             </ul>
           </li>
-          <li>We study firm growth using examiner leniency IV <span class="cite">(Farre-Mensa et al. 2020)</span>.
+          <li>We study firm growth using patent examiner leniency as an instrument <span class="cite">(Farre-Mensa et al. 2020)</span>.
             <ul class="sub-list">
-              <li>In public firms, non-AI grants expand capital and employment; AI grants do not, and raise TFP in our baseline specification.</li>
-              <li>Platform, data-rich, and AI-intensive incumbents gain more profit growth from AI; VC startups show suggestive growth.</li>
+              <li>In public firms, non-AI patent grants expand capital and employment; AI grants do not, and raise total factor productivity (TFP) in our baseline specification.</li>
+              <li>Platform, data-rich, and AI-intensive incumbents gain more profit growth from AI; venture-backed startups show suggestive sales and employment growth.</li>
             </ul>
           </li>
           <li>We estimate knowledge spillovers following Bloom, Schankerman, and Van Reenen <span class="cite">(2013, BSV)</span> and examine industry concentration in the circulated draft <span class="cite">(Table 9)</span>.
             <ul class="sub-list">
-              <li>Entered separately, peer AI stocks predict more follow-on patenting than non-AI (0.127 vs. 0.089; multiplier <strong>1.54</strong>, <strong>1.83</strong> cite-wt., vs. <strong>1.10</strong>) and exceed ICT.</li>
-              <li>In the circulated draft (Table 9), AI intensity shows no significant association with industry scale, and lower AI-sales (<em>t</em>+1 to <em>t</em>+3) and all-firm <em>t</em>+5 HHI (&minus;0.219<sup>***</sup>); suggestive, not robust to exposure-robust inference (Backup 7).</li>
+              <li>Entered separately, peer AI patent stocks predict more follow-on patenting than non-AI (0.127 vs. 0.089; social multiplier <strong>1.54</strong>, or <strong>1.83</strong> citation-weighted, vs. <strong>1.10</strong>) and exceed information and communications technology (ICT) patents.</li>
+              <li>In the circulated draft (Table 9), industry AI patent intensity shows no significant association with industry sales or employment, and lower market concentration (HHI) in AI-linked sales (<em>t</em>+1 to <em>t</em>+3) and across all firms at <em>t</em>+5 (&minus;0.219<sup>***</sup>); suggestive, not robust to exposure-robust inference (Backup 7).</li>
             </ul>
           </li>
         </ul>
@@ -1157,18 +1157,18 @@
         <ul class="main-list">
           <li>AI patents are identified with the USPTO AI Patent Dataset <span class="cite">(AIPD; Giczy et al. 2022; PatentsView)</span>.
             <ul class="sub-list">
-              <li>13.2M publications (8.7M grants, 1976&ndash;2020), ML-scored across 8 AI subfields.</li>
-              <li>Cutoff &gt;0.5 baseline; checked at &gt;0.8, WIPO agreement (Backup 6), and pre-<em>Alice</em> (4.2% <em>Alice</em> rejections).</li>
+              <li>13.2M patent publications (8.7M granted patents, 1976&ndash;2020), machine-learning scored across 8 AI subfields.</li>
+              <li>Baseline AI probability cutoff &gt;0.5; checked at &gt;0.8, WIPO dual-agreement (Backup 6), and before the 2014 <em>Alice</em> software-patent ruling (4.2% <em>Alice</em> rejections).</li>
             </ul>
           </li>
-          <li>The public-firm panel combines CRSP-Compustat and KPSS <span class="cite">(1976&ndash;2016)</span>.
+          <li>The public-firm panel combines CRSP-Compustat and Kogan et al. <span class="cite">(2017, KPSS; 1976&ndash;2016)</span>.
             <ul class="sub-list">
-              <li>Covers 158,218 firm-years (excl. financials and utilities); 7.0% file AI applications; includes rejected filings for examiner IV.</li>
+              <li>Covers 158,218 firm-years (excluding financials and utilities); 7.0% file AI applications; includes rejected filings for examiner leniency IV.</li>
             </ul>
           </li>
           <li>Private startups come from PitchBook <span class="cite">(2001&ndash;2016)</span>.
             <ul class="sub-list">
-              <li>Covers 85,005 firm-years of pre-IPO VC/PE-backed firms matched to patents by name.</li>
+              <li>Covers 85,005 firm-years of pre-IPO venture-backed startups (VC and PE) matched to patents by name.</li>
             </ul>
           </li>
         </ul>
@@ -1235,7 +1235,7 @@
                 <th>Fama&ndash;French 12 Industry</th>
                 <th>N Firms</th>
                 <th>N AI Firms</th>
-                <th>% Firms w/ AI</th>
+                <th>% Firms with AI</th>
                 <th>N Patents</th>
                 <th>N AI Patents</th>
                 <th>% AI Patents</th>
@@ -1250,7 +1250,7 @@
               <tr class="hl"><td>Finance</td><td>3,316</td><td>116</td><td>3.5</td><td>17,716</td><td>6,855</td><td class="hl-num">38.7</td></tr>
               <tr><td>Healthcare &amp; Medical Equip.</td><td>1,959</td><td>351</td><td>17.9</td><td>147,973</td><td>5,183</td><td>3.5</td></tr>
               <tr><td>Consumer Durables</td><td>489</td><td>85</td><td>17.4</td><td>79,485</td><td>4,336</td><td>5.5</td></tr>
-              <tr><td>Remaining 4 FF12 Industries</td><td>3,700</td><td>181</td><td>4.9</td><td>179,355</td><td>3,461</td><td>1.9</td></tr>
+              <tr><td>Remaining 4 Industries</td><td>3,700</td><td>181</td><td>4.9</td><td>179,355</td><td>3,461</td><td>1.9</td></tr>
             </tbody>
           </table>
         </div>
@@ -1264,7 +1264,7 @@
       <div class="slide-inner">
         <h2 class="slide-title">AI Innovation Strategy at Development (Table 3, Panel A)</h2>
         <ul class="main-list compact">
-          <li>Within <strong>Firm &times; Grant Year</strong> and <strong>IPC4 &times; Grant Year</strong> FE (1976&ndash;2016, firm-clustered SEs).</li>
+          <li>Within <strong>Firm &times; Grant Year</strong> and <strong>4-digit technology class (IPC4) &times; Grant Year</strong> fixed effects (1976&ndash;2016; standard errors clustered by firm).</li>
         </ul>
         <div class="table-wrap">
           <table class="reg-table">
@@ -1274,7 +1274,7 @@
                 <th class="center">Exploitative<br>(1)</th>
                 <th class="center">Process<br>(2)</th>
                 <th class="center">Specialization<br>(3)</th>
-                <th class="center">Ln(Develop. Time)<br>(4)</th>
+                <th class="center">Ln(Development Time)<br>(4)</th>
               </tr>
             </thead>
             <tbody>
@@ -1303,9 +1303,9 @@
         </div>
         <ul class="main-list compact">
           <li><em>Exploitative</em> measures residualized text similarity to the firm&rsquo;s existing base; <em>Process</em> identifies internal process claims from titles <span class="cite">(Baslandze et al. 2025)</span>.</li>
-          <li><em>Specialization</em> is backward-citation IPC4 HHI; <em>Develop. Time</em> spans the latest cited grant to filing.</li>
+          <li><em>Specialization</em> is the Herfindahl concentration (HHI) of technology classes in backward citations; <em>Development Time</em> runs from the latest cited patent&rsquo;s grant date to the focal patent&rsquo;s filing date.</li>
         </ul>
-        <div class="takeaway-box">AI patents refine existing capabilities, target processes (+8.2 pp), narrow focus, and develop 6.4% faster.</div>
+        <div class="takeaway-box">AI patents build on existing capabilities, target internal processes (+8.2 pp), draw from narrower technology fields, and take 6.4% less time to develop.</div>
       </div>
     </div>
 
@@ -1323,7 +1323,7 @@
               </tr>
               <tr>
                 <th></th>
-                <th class="center">Forw. Cites<br>(1)</th>
+                <th class="center">Forward Cites<br>(1)</th>
                 <th class="center">Generality<br>(2)</th>
                 <th class="center">BK10<br>(3)</th>
                 <th class="center">Ln(&xi;)<br>(4)</th>
@@ -1363,9 +1363,9 @@
           </table>
         </div>
         <ul class="main-list compact">
-          <li>AI patents earn 52.5% more forward citations (85.4% outside the firm) and are 9.5 pp more likely to be breakthroughs, with zero per-patent KPSS value premium (Backup 4).</li>
-          <li>Novelty draws on basic science (53.0% vs. 28.0% cite academic AI papers), rather than IPC recombination.</li>
-          <li>NVIDIA CUDA illustrates this pattern. Built for video-game GPUs, it evolved into a general-purpose platform for ML and scientific computing.</li>
+          <li>AI patents earn 52.5% more forward citations (85.4% outside the firm) and are 9.5 pp more likely to be breakthroughs (top-10% Kelly et al. 2021 index, BK10), with no per-patent KPSS market value premium (ln &xi;; Backup 4).</li>
+          <li>Novelty comes from citing basic science (53.0% vs. 28.0% cite academic AI papers), rather than recombining technology classes (Recomb.) or new knowledge origins.</li>
+          <li>NVIDIA CUDA illustrates this pattern. Built for video-game GPUs, it evolved into a general-purpose platform for machine learning and scientific computing.</li>
         </ul>
         <div class="takeaway-box">Focused at development yet foundational downstream, AI patents bridge basic science and applied fields.</div>
       </div>
@@ -1387,7 +1387,7 @@
                   <tr><td>Exploitative (Poisson)</td><td>0.055</td><td>(0.91)</td></tr>
                   <tr class="hl"><td>Process (LPM)</td><td class="hl-num">0.091<sup>***</sup></td><td>(19.66)</td></tr>
                   <tr><td>Specialization (OLS)</td><td>0.007<sup>***</sup></td><td>(2.77)</td></tr>
-                  <tr><td>Ln(Develop. Time) (OLS)</td><td>&minus;0.060<sup>***</sup></td><td>(&minus;11.69)</td></tr>
+                  <tr><td>Ln(Development Time) (OLS)</td><td>&minus;0.060<sup>***</sup></td><td>(&minus;11.69)</td></tr>
                   <tr class="hl"><td>Forward Citations (Poisson)</td><td>0.388<sup>***</sup></td><td>(18.64)</td></tr>
                   <tr><td>Generality (OLS)</td><td>0.030<sup>***</sup></td><td>(10.40)</td></tr>
                   <tr><td>Breakthrough BK10 (LPM)</td><td>0.067<sup>***</sup></td><td>(18.28)</td></tr>
@@ -1395,7 +1395,7 @@
               </table>
             </div>
             <ul class="main-list compact">
-              <li>Private vs. public AI (Table C.14A, IPC4&times;Yr FE) gives &minus;1.642<sup>***</sup> (&minus;3.73) for <em>Exploitative</em> and &minus;0.052<sup>***</sup> (&minus;2.94) for <em>Process</em>.</li>
+              <li>Compared with public-firm AI patents (Table C.14A, IPC4&times;Yr FE), private-firm AI patents are less exploitative (&minus;1.642<sup>***</sup>) and less process-oriented (&minus;0.052<sup>***</sup>).</li>
             </ul>
           </div>
           <div>
@@ -1409,7 +1409,7 @@
                   <tr><td>Ln(Firm Age)</td><td>0.166<sup>*</sup></td><td>(1.83)</td><td>11,816</td></tr>
                   <tr><td>Ln(Valuation)</td><td>0.210<sup>**</sup></td><td>(2.22)</td><td>4,361</td></tr>
                   <tr class="hl"><td>Ln(Patent Stock)</td><td class="hl-num">1.394<sup>***</sup></td><td>(9.15)</td><td>11,816</td></tr>
-                  <tr class="hl"><td>Ln(IPC4 Breadth)</td><td class="hl-num">1.076<sup>***</sup></td><td>(5.68)</td><td>11,816</td></tr>
+                  <tr class="hl"><td>Ln(Tech-Class Breadth)</td><td class="hl-num">1.076<sup>***</sup></td><td>(5.68)</td><td>11,816</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1476,7 +1476,7 @@
                 <td class="center">&minus;0.039 <span class="tst">(&minus;0.46)</span></td>
               </tr>
               <tr>
-                <td>XRD/AT</td>
+                <td>R&amp;D / Assets</td>
                 <td class="center">0.185<sup>***</sup> <span class="tst">(5.26)</span></td>
                 <td class="center">0.023 <span class="tst">(1.34)</span></td>
                 <td class="center">0.935<sup>***</sup> <span class="tst">(2.73)</span></td>
@@ -1508,7 +1508,7 @@
         <ul class="main-list compact">
           <li>Younger, male CEOs, founders (0.049<sup>***</sup>), inventors (0.037<sup>***</sup>), and MBA/PhD holders are more likely to develop AI (Table C.16).</li>
         </ul>
-        <div class="takeaway-box">Before first filing AI, future AI firms are larger, older, higher-Q, and more R&amp;D-intensive than industry peers.</div>
+        <div class="takeaway-box">Before first filing AI, future AI firms are larger, older, have higher Tobin&rsquo;s Q, and invest more in R&amp;D than industry peers.</div>
       </div>
     </div>
 
@@ -1518,7 +1518,7 @@
         <h2 class="slide-title">Identification: Patent Examiner Leniency IV</h2>
         <ul class="main-list compact">
           <li>Quasi-random examiner assignment within USPTO art units instruments <strong>marginal patent grants</strong> <span class="cite">(Farre-Mensa, Hegde, and Ljungqvist 2020)</span>.</li>
-          <li>Historical approval rate <span class="math-rm">EAR</span><sub><em>pja&tau;</em></sub> = <em>n</em><sup>granted</sup><sub><em>ja&tau;</em></sub> / <em>n</em><sup>reviewed</sup><sub><em>ja&tau;</em></sub>, summed across year-<em>t</em> filings (granted and rejected) and scaled by assets; controlling for application volume isolates grant-decision LATE.</li>
+          <li>Historical approval rate <span class="math-rm">EAR</span><sub><em>pja&tau;</em></sub> = <em>n</em><sup>granted</sup><sub><em>ja&tau;</em></sub> / <em>n</em><sup>reviewed</sup><sub><em>ja&tau;</em></sub>, summed across year-<em>t</em> filings (granted and rejected) and scaled by assets; controlling for application volume isolates the local average treatment effect (LATE) of securing a patent grant.</li>
         </ul>
         <div class="eq-box">
           <div><span class="math">&theta;<sup>k</sup><sub>i,t</sub></span> = <span class="math">&pi;</span><sub>0</sub> + <span class="math">&pi;</span><sub>1</sub> <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> + <span class="math">&pi;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&gamma;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">u<sub>i,t</sub></span></div>
@@ -1537,7 +1537,7 @@
             </thead>
             <tbody>
               <tr class="hl">
-                <td>AI Granted Patent Value (<span class="math">&theta;</span><sup>AI</sup> = &Sigma;&xi; / AT)</td>
+                <td>AI Granted Patent Value (<span class="math">&theta;</span><sup>AI</sup> = &Sigma;&xi; / Assets)</td>
                 <td class="center">0.580<sup>***</sup></td>
                 <td class="center">(25.38)</td>
                 <td class="center hl-num">643</td>
@@ -1622,7 +1622,7 @@
             </tbody>
           </table>
         </div>
-        <div class="takeaway-box">Non-AI grants expand capital and employment; AI grants do not, and raise baseline TFP (+2.0% per SD).</div>
+        <div class="takeaway-box">Non-AI patent grants expand capital and employment; AI grants do not, and raise baseline TFP (+2.0% per standard deviation of patent value).</div>
         <div class="slide-src">Table 5 (1976&ndash;2016); standardized regressors (SD 0.0075 AI, 0.0563 non-AI); SIC4 + year FE; firm-clustered SEs. Per-grant scaling and joint 2SLS in Backup 2.</div>
       </div>
     </div>
@@ -1640,9 +1640,9 @@
               <tr>
                 <th>Moderator <em>X</em></th>
                 <th class="center">Platform Firm<br>(1)</th>
-                <th class="center">Ln(Data Pat. Stock)<br>(2)</th>
+                <th class="center">Ln(Data Patent Stock)<br>(2)</th>
                 <th class="center">Ln(AI Stock)<br>(3)</th>
-                <th class="center">AI Back. Cites<br>(4)</th>
+                <th class="center">AI Backward Cites<br>(4)</th>
               </tr>
             </thead>
             <tbody>
@@ -1678,7 +1678,7 @@
           </table>
         </div>
         <ul class="main-list compact">
-          <li>CPC G06F proxies for data-handling infrastructure, such as Google MapReduce and BigTable or ByteDance video-recommendation patents.</li>
+          <li>Technology class CPC G06F (electric digital data processing) proxies for data-handling infrastructure, such as Google MapReduce and BigTable or ByteDance video-recommendation patents.</li>
         </ul>
         <div class="takeaway-box">Platform, data-rich, and AI-intensive incumbents earn larger five-year AI profit gains; non-AI interactions are negative or insignificant.</div>
         <div class="slide-src">Table 6 (1976&ndash;2016). Platform firms classified from 10-K Item 1 business descriptions; all right-hand-side variables standardized.</div>
@@ -1697,7 +1697,7 @@
             <thead>
               <tr>
                 <th>Outcome</th>
-                <th>App.</th>
+                <th>Type</th>
                 <th><em>t</em> + 1</th>
                 <th><em>t</em> + 2</th>
                 <th><em>t</em> + 3</th>
@@ -1719,7 +1719,7 @@
                 <td>44,627 <span class="tst">(1561)</span></td><td>35,281 <span class="tst">(606)</span></td><td>30,191 <span class="tst">(349)</span></td><td>22,775 <span class="tst">(200)</span></td><td>16,952 <span class="tst">(127)</span></td>
               </tr>
               <tr class="midrule hl">
-                <td><strong>Emp.</strong></td><td>AI</td>
+                <td><strong>Employment</strong></td><td>AI</td>
                 <td>0.002 <span class="tst">(0.51)</span></td><td>0.020<sup>*</sup> <span class="tst">(1.74)</span></td><td>0.037<sup>*</sup> <span class="tst">(1.86)</span></td><td class="hl-num">0.051<sup>*</sup> <span class="tst">(1.86)</span></td><td>0.034 <span class="tst">(0.73)</span></td>
               </tr>
               <tr>
@@ -1733,7 +1733,7 @@
             </tbody>
           </table>
         </div>
-        <div class="takeaway-box">Startup sales rise (+6.7% at <em>t</em>+5); employment is weaker (+5.1% at <em>t</em>+4, 10%; insignificant at <em>t</em>+5). Both are suggestive given PitchBook selection.</div>
+        <div class="takeaway-box">Startup sales rise (+6.7% at <em>t</em>+5); employment is weaker (+5.1% at <em>t</em>+4, <em>p</em> &lt; 0.10; insignificant at <em>t</em>+5). Both are suggestive given PitchBook selection.</div>
         <div class="slide-src">Table 7. Flat pre-trends (Table C.29, current revision). Interpret cautiously given PitchBook selection and attrition.</div>
       </div>
     </div>
@@ -1761,7 +1761,7 @@
                 <ol class="num-list">
                   <li>Large incumbents tilt toward exploitative, process AI (Tables 3, C.14; Fig. 4).</li>
                   <li>Per-patent value need not beat non-AI (one line vs. new stream; Table 3B, Backup 4).</li>
-                  <li>Baseline AI grants raise TFP without capital/employment scale (Table 5, Backup 2).</li>
+                  <li>Baseline AI grants raise TFP without expanding capital or employment (Table 5, Backup 2).</li>
                   <li>Platform, data-rich, and AI-intensive firms gain larger AI profits (Table 6).</li>
                 </ol>
               </li>
@@ -1769,7 +1769,7 @@
             </ul>
           </div>
         </div>
-        <div class="takeaway-box">Scalable internal AI organizes patent traits, incumbent sorting, and public-firm growth (not startups). Formal HJB in Backup 1.</div>
+        <div class="takeaway-box">Scalable internal AI organizes patent traits, incumbent sorting, and public-firm growth (not startups). Formal dynamic model in Backup 1.</div>
       </div>
     </div>
 
@@ -1778,7 +1778,7 @@
       <div class="slide-inner">
         <h2 class="slide-title">Within-Firm and Cross-Firm Spillovers (Table 8)</h2>
         <ul class="main-list compact">
-          <li>Poisson PML (1976&ndash;2016, BSV 2013) with CPC3 <em>Spilltech</em> (<span class="math">j &ne; i</span>), SIC4 <em>Spillsic</em>, science exposure, R&amp;D, ln(AT), and Firm + Year FE.</li>
+          <li>Poisson PML (1976&ndash;2016, BSV 2013) with technology-space peer stock (<em>Spilltech</em>, <span class="math">j &ne; i</span>), product-market rivalry (<em>Spillsic</em>), science exposure, R&amp;D, log assets, and Firm + Year FE.</li>
         </ul>
         <div class="table-wrap">
           <table class="reg-table tight">
@@ -1831,7 +1831,7 @@
           </table>
         </div>
         <div class="takeaway-box">Own stocks specialize; entered separately, peer AI stocks predict larger follow-on patenting across all outcomes, while rivalry lowers AI patenting.</div>
-        <div class="slide-src">Table 8 (current revision; differs from circulated draft, Backup 7). Joint cols omitted because stocks are collinear and AI vs. non-AI coefficients are statistically indistinguishable; <em>f.&xi;</em> gives 0.161<sup>***</sup> (Table C.30).</div>
+        <div class="slide-src">Table 8 (current revision; differs from circulated draft, Backup 7). Joint cols omitted because stocks are collinear and AI vs. non-AI coefficients are statistically indistinguishable; forward patent value gives 0.161<sup>***</sup> (Table C.30).</div>
       </div>
     </div>
 
@@ -1859,7 +1859,7 @@
                 </thead>
                 <tbody>
                   <tr class="hl"><td>AI (&Phi; = 1)</td><td class="hl-num">0.612</td><td class="hl-num">1.543</td><td class="hl-num">1.546</td></tr>
-                  <tr class="hl"><td>AI (&Phi; = 1.525, cite-wt.)</td><td>0.612</td><td class="hl-num">1.827</td><td class="hl-num">1.830</td></tr>
+                  <tr class="hl"><td>AI (&Phi; = 1.525, citation-weighted)</td><td>0.612</td><td class="hl-num">1.827</td><td class="hl-num">1.830</td></tr>
                   <tr><td>Non-AI (&Phi; = 1)</td><td>0.277</td><td>1.100</td><td>1.122</td></tr>
                 </tbody>
               </table>
@@ -1873,16 +1873,16 @@
             <ul class="main-list compact">
               <li>Relative to ICT (same firm, year, and IPC4)
                 <ul class="sub-list">
-                  <li>+6.1 pp process, +2.5% exploitative, 4.4% faster;</li>
-                  <li>+52.6% forward citations, +8.8 pp breakthroughs, +0.016 generality;</li>
-                  <li>closer to basic science (NPL +0.432<sup>***</sup>, Science +0.627<sup>***</sup>).</li>
+                  <li>+6.1 pp more process-oriented, +2.5% more exploitative, and 4.4% shorter development time;</li>
+                  <li>+52.6% more forward citations, +8.8 pp more breakthroughs, and +0.016 higher generality;</li>
+                  <li>closer to basic science (non-patent literature +0.432<sup>***</sup>, scientific articles +0.627<sup>***</sup>).</li>
                 </ul>
               </li>
-              <li>Peer AI exceeds peer ICT entered separately (<strong>0.138<sup>***</sup></strong> vs. <strong>0.089<sup>***</sup></strong>; 0.98 corr., Backup 5).</li>
+              <li>Peer AI exceeds peer ICT entered separately (<strong>0.138<sup>***</sup></strong> vs. <strong>0.089<sup>***</sup></strong>; 0.98 correlation, Backup 5).</li>
             </ul>
           </div>
         </div>
-        <div class="takeaway-box">AI generates a larger spillover wedge than non-AI (1.54 / 1.83 vs. 1.10) and exceeds ICT.</div>
+        <div class="takeaway-box">AI generates a larger social spillover multiplier than non-AI (1.54, or 1.83 citation-weighted, vs. 1.10) and exceeds ICT.</div>
         <div class="slide-src">Tables C.31&ndash;C.33 (current revision; differs from circulated draft, Backup 7).</div>
       </div>
     </div>
@@ -1901,7 +1901,7 @@
           <table class="reg-table tight">
             <thead>
               <tr>
-                <th>Outcome (2SLS on AI / Non-AI Pat.)</th>
+                <th>Outcome (2SLS on AI / Non-AI Patents)</th>
                 <th><em>t</em> + 1</th>
                 <th><em>t</em> + 2</th>
                 <th><em>t</em> + 3</th>
@@ -1948,8 +1948,8 @@
         <h2 class="slide-title">Conclusion</h2>
         <ul class="main-list">
           <li>AI patents target internal processes yet earn over 50% more forward citations, span broader fields, and draw closely on basic science.</li>
-          <li>In public firms, non-AI expands scale while AI raises baseline TFP without scale and yields larger profit gains in platform, data-rich, and AI-intensive incumbents; VC startups show suggestive growth.</li>
-          <li>Peer AI stocks yield a larger spillover wedge (1.54 / 1.83 vs. 1.10; exceeds ICT); circulated-draft Table 9 shows suggestive HHI declines, not robust to exposure-robust inference (Backup 7).</li>
+          <li>In public firms, non-AI expands scale while AI raises baseline TFP without expanding capital or employment and yields larger profit gains in platform, data-rich, and AI-intensive incumbents; venture-backed startups show suggestive sales and employment growth.</li>
+          <li>Peer AI patent stocks generate a larger social spillover multiplier than non-AI (1.54, or 1.83 citation-weighted, vs. 1.10) and exceed ICT; circulated-draft Table 9 shows suggestive declines in market concentration (HHI), not robust to exposure-robust inference (Backup 7).</li>
           <li>These estimates do not justify untargeted subsidies given inelastic AI talent and compute (<span class="cite">Goolsbee 1998; Bloom, Van Reenen, and Williams 2019</span>); future work can study foundation models and open source.</li>
         </ul>
       </div>
@@ -2014,7 +2014,7 @@
       <div class="slide-inner">
         <h2 class="slide-title">Backup 2: Per-Grant Scaling and Joint 2SLS (Tables C.21&ndash;C.22)</h2>
         <ul class="main-list compact">
-          <li>Non-AI patent value has 7.50&times; larger SD (0.0563 vs. 0.0075). Table C.21 evaluates <strong>one marginal grant</strong> via median per-patent &xi;/AT (0.0034 AI vs. 0.0050 non-AI) at <em>t</em> + 5 (<em>N</em> = 102,621).</li>
+          <li>Non-AI patent value has 7.50&times; larger SD (0.0563 vs. 0.0075). Table C.21 evaluates <strong>one marginal grant</strong> via median per-patent value per unit of assets (&xi;/Assets) (0.0034 AI vs. 0.0050 non-AI) at <em>t</em> + 5 (<em>N</em> = 102,621).</li>
         </ul>
         <div class="table-wrap">
           <table class="reg-table tight">
@@ -2105,7 +2105,7 @@
                 <td>BSV non-AI (Stock &gt; 0, &Phi; = 1)</td><td>68,327</td><td>0.2767</td><td>1.000</td><td>0.4526</td><td>1.0459</td><td>1.125</td><td>1.145</td>
               </tr>
               <tr>
-                <td>BSV PI (&delta; = 0.15) AI / non-AI</td><td>84,735</td><td>0.2677 / 0.0663</td><td>1.000</td><td>1.1751 / 0.4772</td><td>0.1050 / 1.3991</td><td>1.315 / 1.032</td><td>1.314 / 1.026</td>
+                <td>Perpetual inventory (&delta; = 0.15) AI / non-AI</td><td>84,735</td><td>0.2677 / 0.0663</td><td>1.000</td><td>1.1751 / 0.4772</td><td>0.1050 / 1.3991</td><td>1.315 / 1.032</td><td>1.314 / 1.026</td>
               </tr>
               <tr>
                 <td>BSV 2000&ndash;2016 AI / non-AI</td><td>35,203</td><td>0.6124 / 0.2767</td><td>1.000</td><td>0.3163 / 0.3987</td><td>0.1308 / 1.4256</td><td>1.194 / 1.110</td><td>1.199 / 1.137</td>
@@ -2132,7 +2132,7 @@
                 <th></th>
                 <th class="center">Full<br>(1)</th>
                 <th class="center">Pure Days<br>(2)</th>
-                <th class="center">Pure + Ctrl<br>(3)</th>
+                <th class="center">Pure + Batch Ctrl<br>(3)</th>
                 <th class="center">Single-Pat.<br>(4)</th>
                 <th class="center">All Weeks<br>(5)</th>
                 <th class="center">Pure Weeks<br>(6)</th>
@@ -2193,13 +2193,13 @@
                   <tr><td>Exploitative (Poisson)</td><td>0.025<sup>**</sup></td><td>(2.10)</td></tr>
                   <tr><td>Process (LPM)</td><td>0.061<sup>***</sup></td><td>(12.61)</td></tr>
                   <tr><td>Specialization (OLS)</td><td>0.018<sup>***</sup></td><td>(6.22)</td></tr>
-                  <tr><td>Ln(Develop. Time) (OLS)</td><td>&minus;0.044<sup>***</sup></td><td>(&minus;8.00)</td></tr>
+                  <tr><td>Ln(Development Time) (OLS)</td><td>&minus;0.044<sup>***</sup></td><td>(&minus;8.00)</td></tr>
                   <tr class="hl"><td>Forward Citations (Poisson)</td><td>0.423<sup>***</sup></td><td>(27.37)</td></tr>
                   <tr><td>Generality (OLS)</td><td>0.016<sup>***</sup></td><td>(5.23)</td></tr>
                   <tr><td>Breakthrough BK10 (LPM)</td><td>0.088<sup>***</sup></td><td>(12.11)</td></tr>
                   <tr><td>KPSS Value ln(&xi;) (OLS)</td><td>0.001</td><td>(0.79)</td></tr>
-                  <tr class="hl"><td>Basic Science NPL (Poisson)</td><td>0.432<sup>***</sup></td><td>(16.95)</td></tr>
-                  <tr class="hl"><td>Science Papers MF (Poisson)</td><td>0.627<sup>***</sup></td><td>(10.18)</td></tr>
+                  <tr class="hl"><td>Non-Patent Lit. (NPL)</td><td>0.432<sup>***</sup></td><td>(16.95)</td></tr>
+                  <tr class="hl"><td>Science Papers (Marx&ndash;Fuegi)</td><td>0.627<sup>***</sup></td><td>(10.18)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2254,11 +2254,11 @@
               <tr><td></td><td class="left">Process</td><td>0.081<sup>***</sup></td><td>(11.03)</td><td class="left">LPM, <em>N</em> = 1,841,453</td></tr>
               <tr><td></td><td class="left">Forward Citations</td><td>0.480<sup>***</sup></td><td>(19.91)</td><td class="left">Poisson, <em>N</em> = 1,840,876</td></tr>
               <tr><td></td><td class="left">Breakthrough (BK10)</td><td>0.142<sup>***</sup></td><td>(12.33)</td><td class="left">LPM, <em>N</em> = 1,841,141</td></tr>
-              <tr><td></td><td class="left">Basic Science (NPL)</td><td>0.515<sup>***</sup></td><td>(17.33)</td><td class="left">Poisson, <em>N</em> = 1,761,306</td></tr>
+              <tr><td></td><td class="left">Non-Patent Lit. (NPL)</td><td>0.515<sup>***</sup></td><td>(17.33)</td><td class="left">Poisson, <em>N</em> = 1,761,306</td></tr>
               <tr class="midrule"><td>Growth (C.6)</td><td class="left">Profits (<em>t</em>+5, AI vs. non-AI)</td><td>0.043<sup>***</sup> vs. 0.065<sup>***</sup></td><td></td><td class="left">2SLS, <em>N</em> = 102,621</td></tr>
               <tr><td></td><td class="left">TFP (<em>t</em>+5, AI vs. non-AI)</td><td>0.020<sup>***</sup> vs. 0.009</td><td></td><td class="left">Matches Table 5</td></tr>
               <tr><td></td><td class="left">Capital (<em>t</em>+5, AI vs. non-AI)</td><td>0.015<sup>*</sup> vs. 0.047<sup>***</sup></td><td>(1.94 / 5.09)</td><td class="left">AI positive, marginal (10%)</td></tr>
-              <tr><td></td><td class="left">Emp. (<em>t</em>+5, AI vs. non-AI)</td><td>&minus;0.002 vs. 0.041<sup>***</sup></td><td></td><td class="left">AI employment insignificant</td></tr>
+              <tr><td></td><td class="left">Employment (<em>t</em>+5, AI vs. non-AI)</td><td>&minus;0.002 vs. 0.041<sup>***</sup></td><td></td><td class="left">AI employment insignificant</td></tr>
               <tr class="midrule hl"><td>Spillovers (C.7)</td><td class="left">Own AI / Spilltech (AI)</td><td>0.151<sup>***</sup> / <span class="hl-num">0.118<sup>***</sup></span></td><td>(5.06 / 2.85)</td><td class="left">Ratio 0.78, <em>N</em> = 84,735</td></tr>
               <tr><td></td><td class="left">Own non-AI / Spilltech (non-AI)</td><td>0.385<sup>***</sup> / 0.075<sup>***</sup></td><td>(13.67 / 3.54)</td><td class="left">Ratio 0.19, <em>N</em> = 84,735</td></tr>
             </tbody>
@@ -2273,8 +2273,8 @@
       <div class="slide-inner">
         <h2 class="slide-title">Backup 7: Table 9 Robustness and Revision Notes</h2>
         <ul class="main-list compact">
-          <li>Table 9 and former Table C.27 use original shift-share weights; the first stage stays strong even with uniform placebo shocks (KP <em>F</em> = 129&ndash;165), so strength reflects patent composition rather than tax-credit shocks. Under revised instruments (predetermined weights normalized within AI and non-AI inventors), rolling [<em>t</em>&minus;10, <em>t</em>&minus;1] weights give KP <em>F</em> = 12.51 and five-year all-firm HHI &minus;0.781 (<em>t</em> = &minus;2.45), while fixed 1976&ndash;1987 weights weaken the first stage, state-clustered AKM/BHJ inference is insignificant (|<em>t</em>| = 0.93&ndash;1.46), and 500 state-shock permutations give <em>p</em> = 0.69.</li>
-          <li>In former Table C.27 (SIC2&ndash;4 and NAICS2&ndash;5, original weights), AI-sales HHI is negative in 35/35 specs (26 sig. at 10%, 20 at 5%), non-AI is significant only under SIC3 (10%), and all-firm HHI is absent (insignificant in unreported SIC/NAICS re-estimates). Under revised instruments (firms split by prior AI patenting), <em>F</em> &le; 7.35 across all seven classifications.</li>
+          <li>Table 9 and former Table C.27 use original shift-share weights; the first stage stays strong even with uniform placebo shocks (KP <em>F</em> = 129&ndash;165), so strength reflects patent composition rather than tax-credit shocks. Under revised instruments (predetermined weights normalized within AI and non-AI inventors), rolling [<em>t</em>&minus;10, <em>t</em>&minus;1] weights give KP <em>F</em> = 12.51 and five-year all-firm HHI &minus;0.781 (<em>t</em> = &minus;2.45), while fixed 1976&ndash;1987 weights weaken the first stage, exposure-robust (AKM/BHJ) inference is insignificant (|<em>t</em>| = 0.93&ndash;1.46), and 500 state-shock permutations give <em>p</em> = 0.69.</li>
+          <li>In former Table C.27 (SIC2&ndash;4 and NAICS2&ndash;5, original weights), AI-sales HHI is negative in 35/35 specifications (26 significant at 10%, 20 at 5%), non-AI is significant only under SIC3 (10%), and all-firm HHI is absent (insignificant in unreported SIC/NAICS re-estimates). Under revised instruments (firms split by prior AI patenting), <em>F</em> &le; 7.35 across all seven classifications.</li>
           <li>Allocating firm sales by prior (<em>t</em>&minus;10 to <em>t</em>&minus;1) AI patent shares ties Panels D&ndash;E partly mechanically to AI patenting; Panel C (all-firm HHI) avoids the split.</li>
           <li>Neither Table 9 nor former Table C.27 appears in the current revision. Current-revision Table 8 (<em>Spilltech</em> 0.127 / 0.089, <em>N</em> = 84,735) updates circulated-draft Table 8 (0.289 / 0.253, <em>N</em> = 117,534), and appendix numbering shifts for Tables C.29 (startup pre-trends) and C.31&ndash;C.33 (social multiplier and ICT).</li>
         </ul>
