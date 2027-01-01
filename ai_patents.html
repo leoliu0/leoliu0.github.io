@@ -1137,7 +1137,7 @@
           <li>We study firm growth using patent examiner leniency as an instrument <span class="cite">(Farre-Mensa et al. 2020)</span>.
             <ul class="sub-list">
               <li>In public firms, non-AI patent grants expand capital and employment; AI grants do not, and raise total factor productivity (TFP).</li>
-              <li>Platform, data-rich, and AI-intensive incumbents gain more profit growth from AI; venture-backed startups grow sales and <em>t</em>+4 employment (10% level).</li>
+              <li>Platform, data-rich, and AI-intensive incumbents gain more profit growth from AI; venture-backed startups grow sales, with weaker employment gains at <em>t</em>+2 to <em>t</em>+4 (10% level).</li>
             </ul>
           </li>
           <li>We estimate knowledge spillovers following Bloom, Schankerman, and Van Reenen <span class="cite">(2013)</span> and examine industry concentration.
@@ -1733,7 +1733,7 @@
             </tbody>
           </table>
         </div>
-        <div class="takeaway-box">Venture-backed startups grow sales (+6.7% at <em>t</em>+5) and, unlike public incumbents, show positive employment growth at <em>t</em>+4 (+5.1%, 10% level; insignificant at <em>t</em>+5).</div>
+        <div class="takeaway-box">Venture-backed startups grow sales (+6.7% at <em>t</em>+5) and, unlike public incumbents, show positive employment growth at <em>t</em>+2 to <em>t</em>+4 (peaking at +5.1%, 10% level; insignificant at <em>t</em>+5).</div>
         <div class="slide-src">Table 7 (PitchBook venture-backed sample; selection and attrition warrant caution; flat pre-trends in Table C.29).</div>
       </div>
     </div>
@@ -1830,7 +1830,7 @@
             </tbody>
           </table>
         </div>
-        <div class="takeaway-box">Own stocks specialize; entered separately, peer AI patent stocks predict larger follow-on patenting across all outcomes, while product-market rivalry lowers AI patenting.</div>
+        <div class="takeaway-box">Own stocks specialize; entered separately, peer AI patent stocks predict larger follow-on patenting across all outcomes, while product-market rivalry predicts less AI patenting.</div>
         <div class="slide-src">Table 8 (1976&ndash;2016); firm-clustered SEs. Joint columns (3), (6), (9) omitted: AI and non-AI peer stocks are collinear and their joint coefficients are statistically indistinguishable. Forward patent value gives 0.161<sup>***</sup> (Table C.30).</div>
       </div>
     </div>
@@ -1938,7 +1938,7 @@
           </table>
         </div>
         <div class="takeaway-box">AI patent intensity shows no significant association with industry sales or employment, and lower market concentration (HHI) in AI-linked sales (<em>t</em>+1 to <em>t</em>+3, &minus;0.150<sup>***</sup> to &minus;0.251<sup>***</sup>) and across all firms at <em>t</em>+5 (&minus;0.219<sup>***</sup>).</div>
-        <div class="slide-src">Table 9 (1988&ndash;2016); industry-clustered SEs. Shift-share weights by inventor location; <em>X</em> includes initial sales, employment, and HHI. Panels D&ndash;E split sales by prior AI share (partly mechanical); not robust to exposure-robust inference (Backup 7).</div>
+        <div class="slide-src">Table 9 (1988&ndash;2016); industry-clustered SEs. Shift-share weights by inventor location; <em>X</em> includes initial sales, employment, and HHI. Panels D&ndash;E split sales by prior AI share (partly mechanical). With predetermined-weight instruments, industry-level estimates are insignificant under exposure-robust (AKM/BHJ) inference (Backup 7).</div>
       </div>
     </div>
 
@@ -1948,8 +1948,8 @@
         <h2 class="slide-title">Conclusion</h2>
         <ul class="main-list">
           <li>AI patents target internal processes yet earn over 50% more forward citations, span broader fields, and draw closely on basic science.</li>
-          <li>In public firms, non-AI patents expand scale while AI patents raise TFP without expanding capital or employment and yield larger profit gains for platform, data-rich, and AI-intensive incumbents; venture-backed startups grow sales and <em>t</em>+4 employment (10% level).</li>
-          <li>Peer AI patent stocks predict a larger social spillover multiplier than non-AI (1.54, or 1.83 citation-weighted, vs. 1.10) and exceed ICT; industry AI patenting is associated with lower market concentration (HHI; Backup 7).</li>
+          <li>In public firms, non-AI patents expand scale while AI patents raise TFP without expanding capital or employment and yield larger profit gains for platform, data-rich, and AI-intensive incumbents; venture-backed startups grow sales, with weaker employment gains at <em>t</em>+2 to <em>t</em>+4 (10% level).</li>
+          <li>AI has a larger social spillover multiplier than non-AI (1.54, or 1.83 citation-weighted, vs. 1.10); entered separately, peer AI stocks also predict more follow-on patenting than peer ICT stocks, and industry AI patenting is associated with lower market concentration (HHI; Backup 7).</li>
           <li>These estimates do not justify untargeted subsidies given inelastic AI talent and compute (<span class="cite">Goolsbee 1998; Bloom, Van Reenen, and Williams 2019</span>); future work can study foundation models and open source.</li>
         </ul>
       </div>
@@ -2274,10 +2274,11 @@
         <h2 class="slide-title">Backup 7: Table 9 Sensitivity Checks</h2>
         <ul class="main-list compact">
           <li>Table 9 uses baseline inventor-location shift-share weights; the first stage stays strong even with uniform placebo shocks (KP <em>F</em> = 129&ndash;165), so strength reflects patent composition rather than tax-credit shocks. Alternative predetermined-weight instruments (normalized within AI and non-AI inventors) give KP <em>F</em> = 12.51 and five-year all-firm HHI &minus;0.781 (<em>t</em> = &minus;2.45) using rolling [<em>t</em>&minus;10, <em>t</em>&minus;1] weights, while fixed 1976&ndash;1987 weights weaken the first stage, exposure-robust (AKM/BHJ) inference is insignificant (|<em>t</em>| = 0.93&ndash;1.46), and 500 state-shock permutations give <em>p</em> = 0.69.</li>
-          <li>Across SIC2&ndash;4 and NAICS2&ndash;5 definitions (baseline weights), AI-sales HHI is negative in 35/35 specifications (26 significant at 10%, 20 at 5%), non-AI is significant only under SIC3 (10%), and all-firm HHI is insignificant across SIC and NAICS checks. With alternative predetermined-weight instruments (firms split by prior AI patenting), <em>F</em> &le; 7.35 across all seven classifications.</li>
+          <li>Across SIC2&ndash;4 and NAICS2&ndash;5 definitions (baseline weights), AI-firm HHI is negative in 35/35 specifications (26 significant at 10%, 20 at 5%), non-AI-firm HHI is significant only under SIC3 (<em>t</em>+3 to <em>t</em>+5, 10%), and all-firm HHI is not tabulated by SIC or NAICS. With alternative predetermined-weight instruments (firms split by prior AI patenting), <em>F</em> &le; 7.35 across all seven classifications.</li>
           <li>Allocating firm sales by prior (<em>t</em>&minus;10 to <em>t</em>&minus;1) AI patent shares ties Panels D&ndash;E partly mechanically to AI patenting; Panel C (all-firm HHI) avoids the split.</li>
         </ul>
         <div class="takeaway-box">Full shift-share, industry-definition, and sales-split sensitivity diagnostics for Table 9.</div>
+        <div class="slide-src">SIC/NAICS counts cover the AI-firm and non-AI-firm concentration panels across seven administrative classifications; all-firm HHI is not tabulated by SIC or NAICS.</div>
       </div>
     </div>
 
