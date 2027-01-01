@@ -1524,8 +1524,9 @@
         <h2 class="slide-title">Identification: Patent Examiner Leniency IV</h2>
         <ul class="main-list compact">
           <li>Quasi-random examiner assignment instruments <strong>marginal patent grants</strong> <span class="cite">(Farre-Mensa et al. 2020)</span>.</li>
-          <li>For each application, examiner approval rate (<span class="math-rm">EAR</span>) is the assigned examiner&rsquo;s share of prior reviewed applications granted.</li>
-          <li>We sum <span class="math-rm">EAR</span> and <em>N</em>(Apps) (not asset-scaled, then standardized; &theta; is asset-scaled), using first rejection year (else issue or publication year) <em>t</em>+1 for firm-year <em>t</em>.</li>
+          <li>For each application, examiner approval rate (<span class="math-rm">EAR</span>) is the assigned examiner&rsquo;s grant rate within an art unit over all sample applications.</li>
+          <li><span class="math">&theta;<sup><em>k</em></sup></span> is the KPSS value of type-<em>k</em> patents (<em>k</em> = AI, non-AI) granted in <em>t</em>+1, divided by assets in <em>t</em>.</li>
+          <li><span class="math-rm">EAR<sup><em>k</em></sup></span> and <em>N</em>(Apps<sup><em>k</em></sup>) are firm-year sums (not divided by assets), dated by first rejection (else issue or publication) year <em>t</em>+1; all three are standardized.</li>
         </ul>
         <div class="eq-box">
           <div><span class="math">&theta;<sup>k</sup><sub>i,t</sub></span> = <span class="math">&pi;</span><sub>0</sub> + <span class="math">&pi;</span><sub>1</sub> <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> + <span class="math">&pi;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&gamma;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">u<sub>i,t</sub></span></div>
