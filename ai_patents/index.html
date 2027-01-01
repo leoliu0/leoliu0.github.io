@@ -1301,7 +1301,8 @@
           </table>
         </div>
         <ul class="main-list compact">
-          <li><em>Exploitative</em> measures similarity to the firm&rsquo;s prior patents. <em>Process</em> reflects title claims <span class="cite">(Baslandze et al. 2025)</span>.</li>
+          <li><em>Exploitative</em> measures text similarity to the firm&rsquo;s existing technology base (refining known capabilities rather than exploring new fields).</li>
+          <li><em>Process</em> classifies patent titles as internal-operation improvements (workflows, data processing) rather than new products <span class="cite">(Baslandze et al. 2025)</span>.</li>
           <li><em>Specialization</em> is the concentration (HHI) of IPC4 technology classes among prior patents cited (higher values mean a narrower knowledge base).</li>
           <li><em>Development Time</em> is the interval from the most recent cited patent&rsquo;s grant date (project start proxy) to the focal patent&rsquo;s filing date (completion).</li>
         </ul>
@@ -1363,9 +1364,10 @@
           </table>
         </div>
         <ul class="main-list compact">
-          <li>AI earns 52.5% more citations (85.4% external) and 9.5 pp more breakthroughs (BK10), with no KPSS value premium (Backup 4).</li>
-          <li>Novelty stems from basic science (53.0% vs. 28.0% cite AI papers), not patent recombination.</li>
-          <li>NVIDIA CUDA moved from gaming GPUs to machine learning and scientific computing.</li>
+          <li><em>Generality</em> is dispersion (1 &minus; HHI) across citing IPC4 classes; <em>BK10</em> marks top-10% breakthrough similarity <span class="cite">(Kelly et al. 2021)</span>; <em>Ln(&xi;)</em> is KPSS market value.</li>
+          <li><em>Recombination</em> and <em>Knowledge Origins</em> flag unprecedented IPC-class pairs (in the patent or its citations); <em>Basic Science</em> counts cited scientific papers.</li>
+          <li>AI earns 52.5% more citations (85.4% external) and +9.5 pp breakthroughs, driven by basic science (53.0% vs. 28.0% cite AI papers), with no KPSS value premium (Backup 4).</li>
+          <li>NVIDIA CUDA illustrates this generality, moving from gaming GPUs to machine learning and scientific computing.</li>
         </ul>
         <div class="takeaway-box">Focused at development yet foundational downstream, AI patents bridge basic science and applied fields.</div>
       </div>
@@ -1518,7 +1520,7 @@
         <h2 class="slide-title">Identification: Patent Examiner Leniency IV</h2>
         <ul class="main-list compact">
           <li>Quasi-random examiner assignment instruments <strong>marginal patent grants</strong> <span class="cite">(Farre-Mensa et al. 2020)</span>.</li>
-          <li>Summed prior approval rates (<span class="math-rm">EAR</span>) over annual filings, scaled by assets, controlling for applications.</li>
+          <li>For each filing, examiner approval rate (<span class="math-rm">EAR</span>) is the assigned examiner&rsquo;s prior grant share; we sum <span class="math-rm">EAR</span> across annual filings (scaled by assets) and control for application count.</li>
         </ul>
         <div class="eq-box">
           <div><span class="math">&theta;<sup>k</sup><sub>i,t</sub></span> = <span class="math">&pi;</span><sub>0</sub> + <span class="math">&pi;</span><sub>1</sub> <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> + <span class="math">&pi;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&gamma;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">u<sub>i,t</sub></span></div>
@@ -1678,10 +1680,11 @@
           </table>
         </div>
         <ul class="main-list compact">
-          <li>CPC G06F proxies for data infrastructure (Google MapReduce, ByteDance recommendations).</li>
+          <li><em>Platform Firm</em> is classified from 10-K Item 1 business descriptions; <em>Data Patent Stock</em> sums digital data-processing patents (CPC G06F, e.g., Google MapReduce, ByteDance recommendations).</li>
+          <li><em>AI Stock</em> is cumulative 10-year granted AI patent value; <em>AI Backward Cites</em> counts prior citations to AI patents (absorbed AI knowledge).</li>
         </ul>
         <div class="takeaway-box">Platform, data-rich, and AI-intensive incumbents earn larger five-year AI profit gains. Non-AI interactions are negative or insignificant.</div>
-        <div class="slide-src">Table 6 (1976&ndash;2016); platforms from 10-K Item 1; standardized regressors.</div>
+        <div class="slide-src">Table 6 (1976&ndash;2016); reduced-form interactions of standardized examiner leniency (EAR) and firm capabilities.</div>
       </div>
     </div>
 
@@ -1829,6 +1832,9 @@
             </tbody>
           </table>
         </div>
+        <ul class="main-list compact">
+          <li><em>Spilltech</em> weights peer firms&rsquo; patent stocks by cosine similarity of technology classes (CPC3); <em>Spillsic</em> weights peer stocks by product-market overlap (SIC4 sales shares).</li>
+        </ul>
         <div class="takeaway-box">Own stocks specialize. Peer AI yields larger estimated elasticities, while product-market rivalry predicts less AI patenting.</div>
         <div class="slide-src">Table 8 (1976&ndash;2016), firm-clustered SEs; separate-stock columns (1), (2), (4), (5), (7), (8) shown.</div>
       </div>
@@ -1864,7 +1870,7 @@
               </table>
             </div>
             <ul class="main-list compact">
-              <li>AI spillover-to-own ratio exceeds 2&times; non-AI (0.61 vs. 0.28; Backup 3).</li>
+              <li><em>R</em> is the sample peer-to-own stock ratio and <em>&Phi;</em> weights citations; AI&rsquo;s spillover-to-own ratio exceeds 2&times; non-AI (0.61 vs. 0.28; Backup 3).</li>
             </ul>
           </div>
           <div>
