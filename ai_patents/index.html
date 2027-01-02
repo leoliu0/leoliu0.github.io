@@ -1154,7 +1154,7 @@
         <h2 class="slide-title">Motivation</h2>
         <ul class="main-list">
           <li>Innovation drives long-run growth (<span class="cite">Solow 1957 REStat; Romer 1990 JPE; Aghion and Howitt 1992 ECMA; Kogan et al. 2017 QJE</span>).</li>
-          <li>AI is widely viewed as the next growth engine ($285.9B U.S. private investment in 2025, <span class="cite">Stanford AI Index 2026</span>; $84&ndash;98B projected 2025 China public/corporate capex, <span class="cite">BofA 2025</span>).</li>
+          <li>Governments and firms are committing massive capital to AI (U.S. $500B Stargate, EU &euro;200B InvestAI, China RMB 1T / $140B state venture fund; 2025).</li>
           <li>Prior studies focus on <em>AI adoption</em> (<span class="cite">Babina et al. 2024 JFE; Czarnitzki et al. 2023 JEBO</span>), leaving <em>AI invention</em> open.</li>
           <li>We compare <strong>AI vs. non-AI patents</strong> (1976&ndash;2016) across three questions
             <ul class="sub-list">
@@ -1341,6 +1341,40 @@
       </div>
     </div>
 
+    <!-- SLIDE 11: Table C.2 (Top Cited AI Patents) -->
+    <div class="slide-page" data-category="1. Data &amp; Trends" data-tag="Table C.2" data-toc="Top Cited AI Patents (Table C.2)">
+      <div class="slide-inner">
+        <h2 class="slide-title">Top Cited AI Patents (Table C.2)</h2>
+        <div class="table-wrap">
+          <table class="reg-table tight">
+            <thead>
+              <tr>
+                <th>Patent #</th>
+                <th class="center">Year</th>
+                <th class="left">Patent Title</th>
+                <th class="left">AI Subfields</th>
+                <th>Cites</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl"><td>5,892,900</td><td class="center">1999</td><td class="left">Systems and methods for secure transaction management and electronic rights protection</td><td class="left">P/C, Hardware</td><td class="hl-num">2,965</td></tr>
+              <tr class="hl"><td>6,323,846</td><td class="center">2001</td><td class="left">Method and apparatus for integrating manual input</td><td class="left">ML, CV, KP, P/C, Hardware</td><td class="hl-num">2,752</td></tr>
+              <tr class="hl"><td>7,663,607</td><td class="center">2010</td><td class="left">Multipoint touchscreen</td><td class="left">ML, CV, Hardware</td><td class="hl-num">2,513</td></tr>
+              <tr><td>6,177,931</td><td class="center">2001</td><td class="left">Systems and methods for displaying and recording control interface&hellip;</td><td class="left">CV, KP, P/C</td><td>2,303</td></tr>
+              <tr><td>5,794,207</td><td class="center">1998</td><td class="left">Method and apparatus for a cryptographically assisted commercial network system&hellip;</td><td class="left">Speech, KP</td><td>2,106</td></tr>
+              <tr><td>5,848,396</td><td class="center">1998</td><td class="left">Method and apparatus for determining behavioral profile of a computer user</td><td class="left">NLP, Speech</td><td>2,065</td></tr>
+              <tr><td>5,948,040</td><td class="center">1999</td><td class="left">Travel reservation information and planning system</td><td class="left">NLP, Speech</td><td>2,048</td></tr>
+              <tr><td>6,850,252</td><td class="center">2005</td><td class="left">Intelligent electronic appliance system and method</td><td class="left">NLP</td><td>1,935</td></tr>
+              <tr><td>5,880,411</td><td class="center">1999</td><td class="left">Object position detector with edge motion feature and gesture recognition</td><td class="left">ML</td><td>1,723</td></tr>
+              <tr><td>6,571,282</td><td class="center">2003</td><td class="left">Block-based communication in a communication services patterns environment</td><td class="left">Evo</td><td>1,629</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="takeaway-box">Top-cited AI patents are foundational interfaces, user-profiling, and secure-transaction systems that span multiple subfields and earn 1,600&ndash;3,000 forward citations.</div>
+        <div class="slide-src">Table C.2 (top-cited AIPD patents across all eight subfields; citations accumulated through 2022). Subfield codes follow Table C.3; long titles truncated with ellipses.</div>
+      </div>
+    </div>
+
     <!-- SLIDE 9: Table 3A -->
     <div class="slide-page" data-category="2. Patent Characteristics" data-tag="Table 3, Panel A" data-toc="2. AI Strategy at Development (Table 3A)">
       <div class="slide-inner">
@@ -1453,9 +1487,38 @@
           <li><em>Basic Science</em> counts cited scientific papers.</li>
           <li>AI earns 52.5% more citations (85.4% external) and is 9.5 pp more likely to be a breakthrough, with no KPSS value premium (Backup 4).</li>
           <li>Novelty comes from basic science (53.0% vs. 28.0% cite AI papers), not from new IPC-group combinations or knowledge origins.</li>
-          <li>NVIDIA CUDA illustrates this generality, moving from gaming GPUs to machine learning and scientific computing.</li>
         </ul>
         <div class="takeaway-box">Focused at development yet foundational downstream, AI patents bridge basic science and applied fields.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 14: Dedicated NVIDIA CUDA Case Study -->
+    <div class="slide-page" data-category="2. Patent Characteristics" data-tag="Case Study: CUDA" data-toc="Case Study: NVIDIA CUDA">
+      <div class="slide-inner">
+        <h2 class="slide-title">Reconciling the Two Patterns: NVIDIA CUDA</h2>
+        <ul class="main-list compact">
+          <li>How can AI patents be narrow and exploitative at development (Table 3A) yet foundational and widely cited downstream (Table 3B)?</li>
+        </ul>
+        <div class="two-col">
+          <div>
+            <div class="col-heading">Ex-Ante Development (Firm Perspective)</div>
+            <ul class="main-list compact">
+              <li>NVIDIA built CUDA (Compute Unified Device Architecture, 2006) as a specialized tool to improve GPU rendering for video games and visual effects.</li>
+              <li>The goal was exploitative and process-focused, refining existing GeForce hardware to boost core gaming GPU sales.</li>
+              <li>Matches Table 3A patterns of narrower backward citations, shorter development cycles, and building on the firm&rsquo;s own technology base.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-heading">Ex-Post Spillovers (Economy-Wide Impact)</div>
+            <ul class="main-list compact">
+              <li>Massively parallel GPU computation proved adaptable far beyond gaming, becoming foundational infrastructure for deep learning and modern AI.</li>
+              <li>Follow-on innovators across industries adopted CUDA for scientific simulation, medical imaging, autonomous vehicles, and financial modeling.</li>
+              <li>Matches Table 3B patterns of +52.5% forward citations (85.4% external), wider field generality, and +9.5 pp higher breakthrough odds.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="takeaway-box">Ex-ante specialization and ex-post generality are complementary, not contradictory; AI built for existing product lines can become a general-purpose platform across fields.</div>
+        <div class="slide-src">Illustrative example from Section 1 linking patent-level development strategy (Table 3, Panel A) to follow-on generality and spillovers (Table 3, Panel B).</div>
       </div>
     </div>
 
@@ -2425,7 +2488,7 @@
   <!-- Navigation Controls -->
   <div class="nav-controls">
     <button class="nav-btn" id="prev-btn" type="button" aria-label="Previous slide">&lsaquo;</button>
-    <div class="slide-counter" id="slide-indicator">1 / 32</div>
+    <div class="slide-counter" id="slide-indicator">1 / 34</div>
     <button class="nav-btn" id="next-btn" type="button" aria-label="Next slide">&rsaquo;</button>
   </div>
 </div>
@@ -2434,7 +2497,7 @@
 <div id="toc-overlay" role="dialog" aria-label="Slide outline">
   <div class="toc-panel">
     <div class="toc-header">
-      <h3>Slide Outline (32)</h3>
+      <h3>Slide Outline (34)</h3>
       <button class="toc-btn" id="toc-close" type="button">Close</button>
     </div>
     <ul class="toc-list" id="toc-list"></ul>
