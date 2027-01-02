@@ -1710,58 +1710,6 @@
       </div>
     </div>
 
-    <!-- SLIDE 11: Private Firms & Lifecycle -->
-    <div class="slide-page" data-category="2. Patent Characteristics" data-tag="Tables C.12&ndash;C.14" data-toc="Private Firms &amp; Lifecycle (C.12-C.14)">
-      <div class="slide-inner">
-        <h2 class="slide-title">Private Firms and Firm Lifecycle (Tables C.12&ndash;C.14)</h2>
-        <div class="two-col">
-          <div>
-            <div class="col-heading">Private-Firm AI Patents (Table C.12)</div>
-            <div class="table-wrap">
-              <table class="reg-table tight">
-                <thead>
-                  <tr><th>Outcome (Firm&times;Yr &amp; IPC4&times;Yr FE)</th><th>AI Coef.</th><th><em>t</em>-stat</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Exploitative (Poisson)</td><td>0.055</td><td>(0.91)</td></tr>
-                  <tr class="hl"><td>Process (LPM)</td><td class="hl-num">0.091<sup>***</sup></td><td>(19.66)</td></tr>
-                  <tr><td>Specialization (OLS)</td><td>0.007<sup>***</sup></td><td>(2.77)</td></tr>
-                  <tr><td>Ln(Development Time) (OLS)</td><td>&minus;0.060<sup>***</sup></td><td>(&minus;11.69)</td></tr>
-                  <tr class="hl"><td>Forward Citations (Poisson)</td><td>0.388<sup>***</sup></td><td>(18.64)</td></tr>
-                  <tr><td>Generality (OLS)</td><td>0.030<sup>***</sup></td><td>(10.40)</td></tr>
-                  <tr><td>Breakthrough BK10 (LPM)</td><td>0.067<sup>***</sup></td><td>(18.28)</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <ul class="main-list compact">
-              <li>Relative to public firms, private AI is less exploitative (&minus;1.642<sup>***</sup>) and less process-oriented (&minus;0.052<sup>***</sup>; Table C.14A).</li>
-            </ul>
-          </div>
-          <div>
-            <div class="col-heading">Within-Startup Lifecycle (Table C.13)</div>
-            <div class="table-wrap">
-              <table class="reg-table tight">
-                <thead>
-                  <tr><th>Firm Characteristic (Standardized)</th><th>Coef.</th><th><em>t</em>-stat</th><th><em>N</em></th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Ln(Firm Age)</td><td>0.166<sup>*</sup></td><td>(1.83)</td><td>11,816</td></tr>
-                  <tr><td>Ln(Valuation)</td><td>0.210<sup>**</sup></td><td>(2.22)</td><td>4,361</td></tr>
-                  <tr class="hl"><td>Ln(Patent Stock)</td><td class="hl-num">1.394<sup>***</sup></td><td>(9.15)</td><td>11,816</td></tr>
-                  <tr class="hl"><td>Ln(Tech-Class Breadth)</td><td class="hl-num">1.076<sup>***</sup></td><td>(5.68)</td><td>11,816</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <ul class="main-list compact">
-              <li>Poisson, Firm and IPC4&times;Yr FE.</li>
-              <li>Public firms match on size (0.892<sup>***</sup>) and age (0.691<sup>***</sup>).</li>
-            </ul>
-          </div>
-        </div>
-        <div class="takeaway-box">Startups begin less exploitative, then turn exploitative as scope grows.</div>
-      </div>
-    </div>
-
     <!-- SLIDE 14: Figure 4 (dedicated 2-panel) -->
     <div class="slide-page" data-category="2. Patent Characteristics" data-tag="Figure 4" data-toc="AI in Large Firms (Figure 4)">
       <div class="slide-inner">
@@ -2033,6 +1981,58 @@
         </ul>
         <div class="takeaway-box">Platform, data-rich, and AI-intensive incumbents earn larger five-year AI profit gains. Non-AI interactions are negative or insignificant.</div>
         <div class="slide-src">Table 6 (1976&ndash;2016); reduced-form interactions of standardized EAR and firm capabilities.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 22: Private Firms & Lifecycle (before Table 7) -->
+    <div class="slide-page" data-category="3. Firm Growth" data-tag="Tables C.12&ndash;C.14" data-toc="Private Firms &amp; Lifecycle (C.12-C.14)">
+      <div class="slide-inner">
+        <h2 class="slide-title">Private Firms and Firm Lifecycle (Tables C.12&ndash;C.14)</h2>
+        <div class="two-col">
+          <div>
+            <div class="col-heading">Private-Firm AI Patents (Table C.12)</div>
+            <div class="table-wrap">
+              <table class="reg-table tight">
+                <thead>
+                  <tr><th>Outcome (Firm&times;Yr &amp; IPC4&times;Yr FE)</th><th>AI Coef.</th><th><em>t</em>-stat</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Exploitative (Poisson)</td><td>0.055</td><td>(0.91)</td></tr>
+                  <tr class="hl"><td>Process (LPM)</td><td class="hl-num">0.091<sup>***</sup></td><td>(19.66)</td></tr>
+                  <tr><td>Specialization (OLS)</td><td>0.007<sup>***</sup></td><td>(2.77)</td></tr>
+                  <tr><td>Ln(Development Time) (OLS)</td><td>&minus;0.060<sup>***</sup></td><td>(&minus;11.69)</td></tr>
+                  <tr class="hl"><td>Forward Citations (Poisson)</td><td>0.388<sup>***</sup></td><td>(18.64)</td></tr>
+                  <tr><td>Generality (OLS)</td><td>0.030<sup>***</sup></td><td>(10.40)</td></tr>
+                  <tr><td>Breakthrough BK10 (LPM)</td><td>0.067<sup>***</sup></td><td>(18.28)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="main-list compact">
+              <li>Relative to public firms, private AI is less exploitative (&minus;1.642<sup>***</sup>) and less process-oriented (&minus;0.052<sup>***</sup>; Table C.14A).</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-heading">Within-Startup Lifecycle (Table C.13)</div>
+            <div class="table-wrap">
+              <table class="reg-table tight">
+                <thead>
+                  <tr><th>Firm Characteristic (Standardized)</th><th>Coef.</th><th><em>t</em>-stat</th><th><em>N</em></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ln(Firm Age)</td><td>0.166<sup>*</sup></td><td>(1.83)</td><td>11,816</td></tr>
+                  <tr><td>Ln(Valuation)</td><td>0.210<sup>**</sup></td><td>(2.22)</td><td>4,361</td></tr>
+                  <tr class="hl"><td>Ln(Patent Stock)</td><td class="hl-num">1.394<sup>***</sup></td><td>(9.15)</td><td>11,816</td></tr>
+                  <tr class="hl"><td>Ln(Tech-Class Breadth)</td><td class="hl-num">1.076<sup>***</sup></td><td>(5.68)</td><td>11,816</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="main-list compact">
+              <li>Poisson, Firm and IPC4&times;Yr FE.</li>
+              <li>Public firms match on size (0.892<sup>***</sup>) and age (0.691<sup>***</sup>).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="takeaway-box">Startups begin less exploitative, then turn exploitative as scope grows.</div>
       </div>
     </div>
 
