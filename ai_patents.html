@@ -1848,10 +1848,11 @@
           <li>AI patenting is endogenous; quasi-random examiner assignment within USPTO art units instruments <strong>marginal patent grants</strong> <span class="cite">(Farre-Mensa et al. 2020 JF)</span>.</li>
           <li>For application <em>p</em> in art unit <em>a</em>, the examiner approval rate (EAR) is examiner <em>j</em>&rsquo;s grant share (granted / reviewed).</li>
           <li>Firm-year EAR sums across all type-<em>k</em> filings (granted and rejected); controlling for <em>N</em>(Apps) isolates marginal-grant luck (LATE).</li>
-          <li>Endogenous &theta;<sup><em>k</em></sup> is KPSS grant-day value of type-<em>k</em> grants / assets; AI and non-AI run separately, standardized.</li>
+          <li>&theta;<sup><em>k</em></sup><sub><em>i,t</em></sub> sums KPSS grant-day value &xi;<sub><em>p</em></sub> of firm <em>i</em>&rsquo;s year-<em>t</em> type-<em>k</em> grants, divided by total assets (standardized).</li>
         </ul>
-        <div class="eq-box" style="line-height: 1.36; padding: 6px 14px;">
+        <div class="eq-box" style="line-height: 1.32; padding: 6px 14px;">
           <div><span class="math-rm">EAR</span><sub><em>pja</em></sub> = <span class="frac"><span><em>n</em><sub>granted, <em>ja</em></sub></span><span><em>n</em><sub>reviewed, <em>ja</em></sub></span></span>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> = &Sigma;<sub><em>p</em></sub> <span class="math-rm">EAR</span><sub><em>pja</em></sub> &nbsp;(all <em>N</em>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> filings)</div>
+          <div><span class="math">&theta;<sup>k</sup><sub>i,t</sub></span> = <span class="frac"><span>&Sigma;<sub><em>p</em></sub> &xi;<sub><em>p</em></sub></span><span><span class="math-rm">Assets</span><sub><em>i,t</em></sub></span></span> &nbsp;(all <em>p</em> &isin; <em>P</em><sup><em>k</em></sup><sub><em>i,t</em></sub> grants, &nbsp;<em>k</em> &isin; {<span class="math-rm">AI</span>, <span class="math-rm">non-AI</span>})</div>
           <div><span class="math">&theta;<sup>k</sup><sub>i,t</sub></span> = <span class="math">&pi;</span><sub>0</sub> + <span class="math">&pi;</span><sub>1</sub> <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> + <span class="math">&pi;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&gamma;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">u<sub>i,t</sub></span></div>
           <div>ln(<span class="math">Y</span><sub><em>i,t+&tau;</em></sub>) &minus; ln(<span class="math">Y<sub>i,t</sub></span>) = <span class="math">&beta;</span><sub>0</sub> + <span class="math">&beta;</span><sub>1</sub> <span class="math"><span class="acc-hat">&theta;</span><sup>k</sup><sub>i,t</sub></span> + <span class="math">&beta;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&delta;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">&epsilon;<sub>i,t</sub></span> &nbsp;(&tau; = 1&ndash;5)</div>
         </div>
@@ -1859,7 +1860,7 @@
           <table class="reg-table tight">
             <thead>
               <tr>
-                <th>First Stage (Table C.17, SIC4 &amp; Year FE)</th>
+                <th>First Stage (Table C.17, Separate AI &amp; Non-AI, SIC4 &amp; Year FE)</th>
                 <th class="center">EAR Coef.</th>
                 <th class="center"><em>t</em>-stat</th>
                 <th class="center">KP rk Wald <em>F</em></th>
