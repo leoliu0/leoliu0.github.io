@@ -732,11 +732,6 @@
     border-bottom: 1px solid var(--border-strong);
     color: var(--navy-primary);
   }
-  table.reg-table.spill9 th,
-  table.reg-table.spill9 td {
-    padding: 2px 4px;
-    line-height: 1.08;
-  }
 
   table.reg-table td {
     padding: clamp(4.5px, 0.65vh, 8px) clamp(7px, 0.75vw, 12px);
@@ -753,6 +748,12 @@
   table.reg-table.dense th,
   table.reg-table.dense td {
     padding: clamp(3px, 0.38vh, 5.5px) clamp(5px, 0.45vw, 8px);
+  }
+
+  table.reg-table.spill9 th,
+  table.reg-table.spill9 td {
+    padding: 1.8px 4px;
+    line-height: 1.06;
   }
 
   table.reg-table tr.panel-row td {
@@ -2180,10 +2181,16 @@
                 <td class="center">0.017<br><span class="tst">(1.30)</span></td><td class="center">0.015<br><span class="tst">(1.16)</span></td><td class="center">0.018<br><span class="tst">(1.38)</span></td>
               </tr>
               <tr class="midrule">
-                <td>Wald <em>p</em>: Cross / Within</td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.159] / [0.016]</span></td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.535] / [&lt;0.001]</span></td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.239] / [&lt;0.001]</span></td>
+                <td>Wald <em>p</em>: Spilltech AI = Non-AI</td>
+                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.159]</span></td>
+                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.535]</span></td>
+                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.239]</span></td>
+              </tr>
+              <tr>
+                <td>Wald <em>p</em>: Own AI = Non-AI</td>
+                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.016]</span></td>
+                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[&lt;0.001]</span></td>
+                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[&lt;0.001]</span></td>
               </tr>
             </tbody>
           </table>
@@ -2192,7 +2199,7 @@
           <li><em>TECH<sub>ij,t</sub></em> is uncentered cosine similarity of primary CPC3 shares [<em>t</em>&minus;9, <em>t</em>]; <em>SIC<sub>ij,t</sub></em> is cosine similarity of SIC4 segment sales shares.</li>
           <li>Unstandardized ln(1 + <em>x</em>) coefficients are elasticities; <em>X<sub>i,t</sub></em> includes log assets, R&amp;D/assets, and AI science exposure (Firm + Year FE).</li>
         </ul>
-        <div class="takeaway-box" style="padding: 6px 14px;">Own stocks specialize. Peer AI yields larger estimated elasticities, while product-market rivalry predicts less AI patenting.</div>
+        <div class="takeaway-box" style="padding: 6px 14px;">Own stocks specialize (<em>p</em> &le; 0.016). Separately, peer AI is larger (0.127 vs. 0.089); jointly, equality is not rejected (<em>p</em> &ge; 0.159).</div>
         <div class="slide-src">Table 8 (1976&ndash;2016), firm-clustered SEs; Columns (3), (6), and (9) enter AI and non-AI peer stocks jointly.</div>
       </div>
     </div>
