@@ -2230,7 +2230,75 @@
       </div>
     </div>
 
-    <!-- SLIDE 22: Table 9 Industry Concentration -->
+    <!-- SLIDE 27: Industry R&D Tax-Credit IV -->
+    <div class="slide-page" data-category="4. Knowledge Spillovers &amp; Concentration" data-tag="Identification &amp; First Stage" data-toc="Industry R&amp;D Tax-Credit IV">
+      <div class="slide-inner">
+        <h2 class="slide-title">Identification: Industry R&amp;D Tax-Credit IV</h2>
+        <ul class="main-list compact" style="margin-bottom: 2px;">
+          <li>Shift-share IV (<span class="cite">Hombert and Matray 2018 JF</span>) pairs inventor states with R&amp;D tax credits <em>z<sub>st</sub></em> (<span class="cite">Wilson 2009 REStat; Glaeser and Yoo 2024 WP</span>).</li>
+          <li>Shares <em>w</em><sup><em>k</em></sup><sub><em>ist</em></sub> split 10-year inventors [<em>t</em>&minus;9, <em>t</em>] in state <em>s</em> into AI and non-AI, each over all firm inventors.</li>
+          <li>Firm exposure <em>z</em><sup><em>k</em></sup><sub><em>it</em></sub> aggregates across 300 Hoberg&ndash;Phillips (2025 JF) industries via sales loadings &ell;<sub><em>i,I,t</em></sub> (zero without inventors).</li>
+          <li>Excluded instrument <em>IV<sub>I,t</sub></em> is AI&rsquo;s share of industry tax-credit exposure, targeting AI relative to non-AI R&amp;D incentives.</li>
+        </ul>
+        <div class="eq-box" style="line-height: 1.18; padding: 3px 14px; margin: 2px 0 4px 0;">
+          <div><span class="math">w<sup>k</sup><sub>ist</sub></span> = <span class="frac"><span>&Sigma;<sub>&tau;=<em>t</em>&minus;9</sub><sup><em>t</em></sup> <span class="math-rm">Inv</span><sup><em>k</em></sup><sub><em>is&tau;</em></sub></span><span>&Sigma;<sub><em>s&prime;</em></sub> &Sigma;<sub>&tau;=<em>t</em>&minus;9</sub><sup><em>t</em></sup> <span class="math-rm">Inv</span><sub><em>is&prime;&tau;</em></sub></span></span>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math">z<sup>k</sup><sub>it</sub></span> = &Sigma;<sub><em>s</em></sub> <span class="math">w<sup>k</sup><sub>ist</sub> z<sub>st</sub></span> &nbsp;(<em>k</em> &isin; {<span class="math-rm">AI</span>, <span class="math-rm">non-AI</span>})</div>
+          <div><span class="math">z<sup>k</sup><sub>I,t</sub></span> = &Sigma;<sub><em>i</em></sub> &ell;<sub><em>i,I,t</em></sub> <span class="math">z<sup>k</sup><sub>it</sub></span>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math">z<sub>I,t</sub></span> = <span class="math">z</span><sup><span class="math-rm">AI</span></sup><sub><em>I,t</em></sub> + <span class="math">z</span><sup><span class="math-rm">non-AI</span></sup><sub><em>I,t</em></sub>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math-rm">IV</span><sub><em>I,t</em></sub> = <span class="frac"><span><span class="math">z</span><sup><span class="math-rm">AI</span></sup><sub><em>I,t</em></sub></span><span><span class="math">z<sub>I,t</sub></span></span></span></div>
+          <div><span class="frac"><span>AI Pat.<sub><em>I,t</em></sub></span><span>Non-AI Pat.<sub><em>I,t</em></sub></span></span> = <span class="math">&pi;</span><sub>0</sub> + <span class="math">&pi;</span><sub>1</sub> <span class="math-rm">IV</span><sub><em>I,t</em></sub> + <span class="math">&gamma;X<sub>I,t</sub></span> + <span class="math">&alpha;<sub>I</sub></span> + <span class="math">&delta;<sub>t</sub></span> + <span class="math">u<sub>I,t</sub></span></div>
+        </div>
+        <div class="table-wrap" style="margin: 2px 0 5px 0;">
+          <table class="reg-table tight">
+            <thead>
+              <tr>
+                <th>First Stage Dependent Variable (1988&ndash;2016)</th>
+                <th class="center">IV Coef.</th>
+                <th class="center"><em>t</em>-stat</th>
+                <th class="center">KP rk Wald <em>F</em></th>
+                <th class="center"><em>R</em><sup>2</sup></th>
+                <th class="center">Observations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td>AI Pat. / Non-AI Pat.</td>
+                <td class="center">0.605<sup>***</sup></td>
+                <td class="center">(14.39)</td>
+                <td class="center hl-num">208.3</td>
+                <td class="center">0.691</td>
+                <td class="center">8,643</td>
+              </tr>
+              <tr>
+                <td>Ln(AI / Non-AI Pat.)</td>
+                <td class="center">0.717<sup>***</sup></td>
+                <td class="center">(10.26)</td>
+                <td class="center">109.3</td>
+                <td class="center">0.839</td>
+                <td class="center">8,657</td>
+              </tr>
+              <tr>
+                <td>Ln(AI Pat.)</td>
+                <td class="center">0.930<sup>***</sup></td>
+                <td class="center">(9.59)</td>
+                <td class="center">79.5</td>
+                <td class="center">0.856</td>
+                <td class="center">8,657</td>
+              </tr>
+              <tr>
+                <td>Ln(Non-AI Pat.)</td>
+                <td class="center">0.213<sup>**</sup></td>
+                <td class="center">(2.15)</td>
+                <td class="center">2.9</td>
+                <td class="center">0.880</td>
+                <td class="center">8,657</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="takeaway-box" style="padding: 6px 14px;">Strong first stage (<em>F</em> = 208.3), driven by AI rather than non-AI patents (0.930<sup>***</sup> vs. 0.213<sup>**</sup>).</div>
+        <div class="slide-src">1988&ndash;2016, 300 industries (non-fin./util.); ln(Sales), ln(Emp.), ln(HHI); industry + year FE, industry-clustered SEs. Checks in Backup 7.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 28: Table 9 Industry Concentration -->
     <div class="slide-page" data-category="4. Knowledge Spillovers &amp; Concentration" data-tag="Table 9" data-toc="Industry Concentration (Table 9)">
       <div class="slide-inner">
         <h2 class="slide-title">Industry Growth and Market Concentration (Table 9)</h2>
@@ -2665,7 +2733,7 @@
   <!-- Navigation Controls -->
   <div class="nav-controls">
     <button class="nav-btn" id="prev-btn" type="button" aria-label="Previous slide">&lsaquo;</button>
-    <div class="slide-counter" id="slide-indicator">1 / 36</div>
+    <div class="slide-counter" id="slide-indicator">1 / 37</div>
     <button class="nav-btn" id="next-btn" type="button" aria-label="Next slide">&rsaquo;</button>
   </div>
 </div>
@@ -2674,7 +2742,7 @@
 <div id="toc-overlay" role="dialog" aria-label="Slide outline">
   <div class="toc-panel">
     <div class="toc-header">
-      <h3 id="toc-title">Slide Outline (36)</h3>
+      <h3 id="toc-title">Slide Outline (37)</h3>
       <button class="toc-btn" id="toc-close" type="button">Close</button>
     </div>
     <ul class="toc-list" id="toc-list"></ul>
