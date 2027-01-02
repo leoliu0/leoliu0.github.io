@@ -1607,14 +1607,14 @@
         <h2 class="slide-title">Identification: Patent Examiner Leniency IV</h2>
         <ul class="main-list compact">
           <li>AI patenting is endogenous; quasi-random examiner assignment within USPTO art units instruments <strong>marginal patent grants</strong> <span class="cite">(Farre-Mensa et al. 2020)</span>.</li>
-          <li>For application <em>p</em> in art unit <em>a</em>, EAR is examiner <em>j</em>&rsquo;s pre-existing grant share (granted / reviewed before &tau;).</li>
+          <li>For application <em>p</em> in art unit <em>a</em>, EAR is examiner <em>j</em>&rsquo;s grant share (granted / reviewed); Table C.22 checks leave-one-out.</li>
           <li>Firm-year EAR sums across all type-<em>k</em> filings (granted and rejected); controlling for <em>N</em>(Apps) isolates marginal-grant luck (LATE).</li>
           <li>Endogenous &theta;<sup><em>k</em></sup> is KPSS grant-day value of type-<em>k</em> grants / assets; AI and non-AI run separately, standardized.</li>
         </ul>
         <div class="eq-box" style="line-height: 1.36; padding: 6px 14px;">
-          <div><span class="math-rm">EAR</span><sub><em>pja&tau;</em></sub> = <span class="frac"><span><em>n</em><sub>granted, <em>ja&tau;</em></sub></span><span><em>n</em><sub>reviewed, <em>ja&tau;</em></sub></span></span>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> = &Sigma;<sub><em>p</em></sub> <span class="math-rm">EAR</span><sub><em>pja&tau;</em></sub> &nbsp;(all <em>N</em>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> filings)</div>
+          <div><span class="math-rm">EAR</span><sub><em>pja</em></sub> = <span class="frac"><span><em>n</em><sub>granted, <em>ja</em></sub></span><span><em>n</em><sub>reviewed, <em>ja</em></sub></span></span>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> = &Sigma;<sub><em>p</em></sub> <span class="math-rm">EAR</span><sub><em>pja</em></sub> &nbsp;(all <em>N</em>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> filings)</div>
           <div><span class="math">&theta;<sup>k</sup><sub>i,t</sub></span> = <span class="math">&pi;</span><sub>0</sub> + <span class="math">&pi;</span><sub>1</sub> <span class="math-rm">EAR</span><sup><em>k</em></sup><sub><em>i,t</em></sub> + <span class="math">&pi;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&gamma;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">u<sub>i,t</sub></span></div>
-          <div>ln(<span class="math">Y</span><sub><em>i,t+&tau;</em></sub>) &minus; ln(<span class="math">Y<sub>i,t</sub></span>) = <span class="math">&beta;</span><sub>0</sub> + <span class="math">&beta;</span><sub>1</sub> <span class="math"><span class="acc-hat">&theta;</span><sup>k</sup><sub>i,t</sub></span> + <span class="math">&beta;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&delta;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">&epsilon;<sub>i,t</sub></span></div>
+          <div>ln(<span class="math">Y</span><sub><em>i,t+&tau;</em></sub>) &minus; ln(<span class="math">Y<sub>i,t</sub></span>) = <span class="math">&beta;</span><sub>0</sub> + <span class="math">&beta;</span><sub>1</sub> <span class="math"><span class="acc-hat">&theta;</span><sup>k</sup><sub>i,t</sub></span> + <span class="math">&beta;</span><sub>2</sub> <span class="math">N</span>(<span class="math-rm">Apps</span><sup><em>k</em></sup>)<sub><em>i,t</em></sub> + <span class="math">&delta;X<sub>i,t</sub></span> + <span class="math">&alpha;</span><sub>sic4</sub> + <span class="math">&lambda;<sub>t</sub></span> + <span class="math">&epsilon;<sub>i,t</sub></span> &nbsp;(&tau; = 1&ndash;5)</div>
         </div>
         <div class="table-wrap">
           <table class="reg-table tight">
@@ -1649,7 +1649,7 @@
           </table>
         </div>
         <div class="takeaway-box">Strong first stages (<em>F</em> = 643 AI, 620 non-AI) and flat pre-trends (C.18&ndash;C.19); holds with state&times;year and tech&times;year FE.</div>
-        <div class="slide-src">1976&ndash;2016 public firms, firm-clustered SEs; controls log assets, age, initial outcome. Backup 2 covers scaling, joint 2SLS, alternative leniency.</div>
+        <div class="slide-src">1976&ndash;2016 public firms, firm-clustered SEs. C.17 controls are log assets, log age, and <em>N</em>(Apps); Table 5 adds initial outcome. Backup 2 covers scaling, joint 2SLS, leave-one-out.</div>
       </div>
     </div>
 
