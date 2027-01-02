@@ -913,8 +913,66 @@
     .fig-hero img {
       max-height: 55vh;
     }
+  }
+
+  @media (max-height: 700px) and (min-width: 701px) {
+    .slide-title {
+      font-size: 1.92rem;
+    }
+    ul.main-list > li {
+      font-size: 1.28rem;
+      line-height: 1.38;
+      margin-bottom: 7px;
+    }
+    ul.main-list.compact > li {
+      font-size: 1.06rem;
+      line-height: 1.30;
+      margin-bottom: 4px;
+    }
+    ul.sub-list > li {
+      font-size: 1.08rem;
+      line-height: 1.32;
+    }
+    ul.main-list.compact ul.sub-list > li,
+    ol.num-list > li {
+      font-size: 0.96rem;
+      line-height: 1.28;
+    }
+    .takeaway-box {
+      font-size: 1.08rem;
+      padding: 6px 14px;
+    }
+    .slide-src {
+      font-size: 0.85rem;
+    }
+    .col-heading {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+    .eq-box {
+      font-size: 1.06rem;
+    }
+    table.reg-table {
+      font-size: 0.98rem;
+    }
+    table.reg-table.tight {
+      font-size: 0.88rem;
+    }
+    table.reg-table.dense {
+      font-size: 0.82rem;
+    }
     .fig-card img {
-      max-height: 51vh;
+      max-height: 52vh;
+    }
+  }
+
+  @media (min-width: 1700px) and (min-height: 850px) {
+    ul.main-list.compact > li {
+      font-size: clamp(1.20rem, 2.70vh, 2.00rem);
+    }
+    ul.main-list.compact ul.sub-list > li,
+    ol.num-list > li {
+      font-size: clamp(1.12rem, 2.45vh, 1.75rem);
     }
   }
 
