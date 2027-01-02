@@ -1159,6 +1159,10 @@
       font-size: 0.88rem;
       line-height: 1.32;
     }
+    table.reg-table.spill3 .tst {
+      display: block;
+      margin-left: 0;
+    }
     .takeaway-box {
       margin-top: 12px;
       font-size: 0.94rem;
@@ -2123,7 +2127,7 @@
           <div><span class="math">Spilltech<sup>k</sup><sub>i,t</sub></span> = &Sigma;<sub><em>j</em> &ne; <em>i</em></sub> <span class="math-rm">TECH</span><sub><em>ij,t</em></sub> <span class="math">K<sup>k</sup><sub>j,t</sub></span>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math">Spillsic<sub>i,t</sub></span> = &Sigma;<sub><em>j</em> &ne; <em>i</em></sub> <span class="math-rm">SIC</span><sub><em>ij,t</em></sub> <span class="math">K</span><sup><span class="math-rm">all</span></sup><sub><em>j,t</em></sub> &nbsp;&nbsp;(<em>k</em> &isin; {<span class="math-rm">AI</span>, <span class="math-rm">non-AI</span>})</div>
         </div>
         <div class="table-wrap">
-          <table class="reg-table tight">
+          <table class="reg-table tight spill3">
             <thead>
               <tr>
                 <th></th>
@@ -2182,8 +2186,8 @@
           <li><em>TECH<sub>ij,t</sub></em> is uncentered cosine similarity of primary CPC3 shares [<em>t</em>&minus;9, <em>t</em>]; <em>SIC<sub>ij,t</sub></em> is cosine similarity of SIC4 segment sales shares.</li>
           <li>Unstandardized ln(1 + <em>x</em>) coefficients are elasticities; <em>X<sub>i,t</sub></em> includes log assets, R&amp;D/assets, and AI science exposure (Firm + Year FE).</li>
         </ul>
-        <div class="takeaway-box">Own stocks specialize (<em>p</em> &lt; 0.001, Cols. 6, 9); rivalry predicts less AI patenting (&minus;0.085<sup>***</sup>). Peer AI = non-AI not rejected (<em>p</em> &ge; 0.159).</div>
-        <div class="slide-src">Table 8 (1976&ndash;2016), firm-clustered SEs; horse-race Columns (3), (6), (9).</div>
+        <div class="takeaway-box">Own stocks specialize (<em>p</em>&nbsp;&lt;&nbsp;0.001, Cols.&nbsp;6,&nbsp;9); AI rivalry &minus;0.085<sup>***</sup>; peer AI = non-AI not rejected (<em>p</em>&nbsp;&ge;&nbsp;0.159).</div>
+        <div class="slide-src">Table 8 (1976&ndash;2016), horse-race Columns (3), (6), (9); firm-clustered t-stats.</div>
       </div>
     </div>
 
@@ -2219,7 +2223,7 @@
             <ul class="main-list compact">
               <li><em>R</em> is the peer-to-own ratio of summed marginal effects, excluding elasticities (AI 0.89, non-AI 0.36); <em>&Phi;</em> scales AI spillovers by the forward-citation premium (1.525).</li>
               <li><em>Net M</em> adds product-market rivalry (<em>Spillsic</em>, all-patent peers; Table 8 Col. 1 &beta; = 0.008, Col. 2 0.006; insignificant), so Net &approx; Gross (+0.003 AI, +0.022 non-AI).</li>
-              <li>AI&rsquo;s spillover-to-own elasticity ratio exceeds 2&times; non-AI (0.61 vs. 0.28; Backup 3).</li>
+              <li>Table 8 Cols. 1&ndash;2 ratios are AI 0.127/0.207, non-AI 0.089/0.320 (Backup 3).</li>
             </ul>
           </div>
           <div>
