@@ -205,7 +205,7 @@
   .slide-page {
     position: absolute;
     inset: 0;
-    padding: clamp(18px, 2.4vh, 30px) clamp(28px, 3.6vw, 64px) clamp(44px, 5.4vh, 56px) clamp(28px, 3.6vw, 64px);
+    padding: clamp(14px, 2.1vh, 28px) clamp(24px, 3.4vw, 60px) clamp(38px, 4.6vh, 52px) clamp(24px, 3.4vw, 60px);
     display: none;
     flex-direction: column;
     justify-content: flex-start;
@@ -221,7 +221,7 @@
   }
 
   .slide-inner {
-    max-width: 1640px;
+    max-width: 1840px;
     width: 100%;
     margin: 0 auto;
     display: flex;
@@ -230,14 +230,14 @@
   }
 
   .slide-title {
-    font-size: clamp(2.05rem, 4.1vh, 2.75rem);
+    font-size: clamp(2.10rem, 4.4vh, 3.40rem);
     font-weight: 700;
     color: var(--text-main);
     line-height: 1.18;
-    margin-bottom: clamp(12px, 1.8vh, 22px);
+    margin-bottom: clamp(10px, 1.5vh, 20px);
     letter-spacing: -0.015em;
     border-bottom: 2px solid var(--border-line);
-    padding-bottom: 8px;
+    padding-bottom: clamp(5px, 0.7vh, 10px);
     flex-shrink: 0;
   }
 
@@ -250,16 +250,16 @@
   ul.main-list > li {
     position: relative;
     padding-left: 36px;
-    margin-bottom: clamp(12px, 1.8vh, 22px);
-    font-size: clamp(1.38rem, 2.9vh, 1.82rem);
-    line-height: 1.46;
+    margin-bottom: clamp(10px, 1.6vh, 22px);
+    font-size: clamp(1.42rem, 3.2vh, 2.35rem);
+    line-height: 1.42;
     color: var(--text-main);
   }
 
   ul.main-list.compact > li {
-    margin-bottom: clamp(7px, 1.15vh, 14px);
-    font-size: clamp(1.16rem, 2.35vh, 1.50rem);
-    line-height: 1.38;
+    margin-bottom: clamp(5px, 0.9vh, 13px);
+    font-size: clamp(1.20rem, 2.48vh, 2.00rem);
+    line-height: 1.32;
   }
 
   ul.main-list > li::before {
@@ -290,8 +290,8 @@
     counter-increment: item;
     padding-left: 30px;
     margin-bottom: 5px;
-    font-size: clamp(1.06rem, 2.05vh, 1.34rem);
-    line-height: 1.35;
+    font-size: clamp(1.12rem, 2.30vh, 1.75rem);
+    line-height: 1.32;
     color: var(--text-muted);
   }
 
@@ -318,14 +318,14 @@
     position: relative;
     padding-left: 26px;
     margin-bottom: 6px;
-    font-size: clamp(1.18rem, 2.4vh, 1.55rem);
-    line-height: 1.40;
+    font-size: clamp(1.24rem, 2.65vh, 1.95rem);
+    line-height: 1.38;
     color: var(--text-muted);
   }
 
   ul.main-list.compact ul.sub-list > li {
-    font-size: clamp(1.06rem, 2.05vh, 1.34rem);
-    line-height: 1.35;
+    font-size: clamp(1.12rem, 2.30vh, 1.75rem);
+    line-height: 1.32;
     margin-bottom: 4px;
   }
 
@@ -345,13 +345,13 @@
   /* Takeaway & Source */
   .takeaway-box {
     margin-top: auto;
-    padding: clamp(11px, 1.45vh, 17px) 24px;
+    padding: clamp(9px, 1.3vh, 18px) clamp(18px, 1.8vw, 28px);
     background: var(--surface);
     border: 1px solid var(--border-line);
     border-left: 6px solid var(--navy-primary);
     border-radius: 4px;
-    font-size: clamp(1.18rem, 2.35vh, 1.55rem);
-    line-height: 1.36;
+    font-size: clamp(1.22rem, 2.65vh, 2.05rem);
+    line-height: 1.34;
     color: var(--text-main);
     font-weight: 400;
   }
@@ -362,9 +362,9 @@
   }
 
   .slide-src {
-    margin-top: 7px;
+    margin-top: 6px;
     padding-right: 126px;
-    font-size: clamp(0.92rem, 1.65vh, 1.10rem);
+    font-size: clamp(0.96rem, 1.85vh, 1.38rem);
     color: var(--text-sub);
     line-height: 1.34;
   }
@@ -384,7 +384,7 @@
 
   .title-kicker {
     font-family: var(--font-mono);
-    font-size: clamp(1.10rem, 2.0vh, 1.38rem);
+    font-size: clamp(1.12rem, 2.15vh, 1.70rem);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -393,7 +393,7 @@
   }
 
   .title-heading {
-    font-size: clamp(3.0rem, 6.4vh, 4.5rem);
+    font-size: clamp(3.0rem, 6.8vh, 5.4rem);
     font-weight: 700;
     line-height: 1.12;
     color: var(--text-main);
@@ -409,7 +409,7 @@
   }
 
   .title-authors {
-    font-size: clamp(1.55rem, 2.95vh, 2.10rem);
+    font-size: clamp(1.60rem, 3.2vh, 2.55rem);
     font-weight: 600;
     color: var(--text-main);
     margin-bottom: 10px;
@@ -425,7 +425,7 @@
   }
 
   .title-affils {
-    font-size: clamp(1.14rem, 2.05vh, 1.42rem);
+    font-size: clamp(1.18rem, 2.3vh, 1.85rem);
     color: var(--text-sub);
     margin-bottom: 38px;
   }
@@ -451,7 +451,7 @@
   }
 
   .detail-value {
-    font-size: clamp(1.22rem, 2.25vh, 1.55rem);
+    font-size: clamp(1.25rem, 2.45vh, 1.95rem);
     font-weight: 600;
     color: var(--text-main);
   }
@@ -498,8 +498,8 @@
 
   .fig-hero img {
     width: 100%;
-    max-width: 1480px;
-    max-height: clamp(300px, 57vh, 640px);
+    max-width: min(1680px, 100%);
+    max-height: clamp(320px, 60vh, 840px);
     height: auto;
     object-fit: contain;
     display: block;
@@ -515,7 +515,7 @@
   }
 
   .fig-caption {
-    font-size: clamp(0.96rem, 1.75vh, 1.18rem);
+    font-size: clamp(1.04rem, 2.0vh, 1.50rem);
     font-weight: 700;
     color: var(--navy-primary);
     margin-bottom: 8px;
@@ -524,7 +524,7 @@
   .fig-card img {
     width: 100%;
     height: auto;
-    max-height: clamp(280px, 56vh, 560px);
+    max-height: clamp(280px, 56vh, 740px);
     object-fit: contain;
     display: block;
     margin: 0 auto;
@@ -535,10 +535,10 @@
   }
 
   .col-heading {
-    font-size: clamp(1.22rem, 2.35vh, 1.55rem);
+    font-size: clamp(1.26rem, 2.60vh, 1.98rem);
     font-weight: 700;
     color: var(--navy-primary);
-    margin-bottom: 10px;
+    margin-bottom: clamp(7px, 1.0vh, 12px);
     padding-bottom: 5px;
     border-bottom: 1.5px solid var(--border-line);
   }
@@ -549,33 +549,33 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     flex-shrink: 0;
-    margin: 6px 0 12px 0;
+    margin: 5px 0 10px 0;
   }
 
   table.reg-table {
     width: 100%;
     border-collapse: collapse;
     font-variant-numeric: lining-nums tabular-nums;
-    font-size: clamp(1.06rem, 2.1vh, 1.38rem);
-    line-height: 1.30;
+    font-size: clamp(1.10rem, 2.35vh, 1.80rem);
+    line-height: 1.26;
     border-top: 2px solid var(--text-main);
     border-bottom: 2px solid var(--text-main);
   }
 
   table.reg-table.tight {
-    font-size: clamp(0.92rem, 1.78vh, 1.18rem);
-    line-height: 1.24;
+    font-size: clamp(1.02rem, 2.12vh, 1.62rem);
+    line-height: 1.22;
   }
 
   table.reg-table.dense {
-    font-size: clamp(0.86rem, 1.62vh, 1.08rem);
-    line-height: 1.20;
+    font-size: clamp(0.94rem, 1.92vh, 1.46rem);
+    line-height: 1.18;
   }
 
   table.reg-table th {
     font-weight: 700;
     color: var(--text-main);
-    padding: 7px 10px;
+    padding: clamp(4.5px, 0.65vh, 8px) clamp(7px, 0.75vw, 12px);
     border-bottom: 1.2px solid var(--text-main);
     text-align: right;
     white-space: nowrap;
@@ -602,7 +602,7 @@
   }
 
   table.reg-table td {
-    padding: 7px 10px;
+    padding: clamp(4.5px, 0.65vh, 8px) clamp(7px, 0.75vw, 12px);
     color: var(--text-main);
     text-align: right;
     vertical-align: middle;
@@ -610,12 +610,12 @@
 
   table.reg-table.tight th,
   table.reg-table.tight td {
-    padding: 4.5px 7px;
+    padding: clamp(3.5px, 0.48vh, 6.5px) clamp(5.5px, 0.55vw, 9px);
   }
 
   table.reg-table.dense th,
   table.reg-table.dense td {
-    padding: 3.5px 6px;
+    padding: clamp(3px, 0.38vh, 5.5px) clamp(5px, 0.45vw, 8px);
   }
 
   table.reg-table tr.panel-row td {
@@ -654,12 +654,12 @@
     padding-top: 0;
     padding-bottom: 4px;
     color: var(--text-sub);
-    font-size: 0.88em;
+    font-size: 0.90em;
   }
 
   .tst {
     color: var(--text-sub);
-    font-size: 0.86em;
+    font-size: 0.88em;
     font-weight: 400;
     margin-left: 3px;
   }
@@ -674,11 +674,11 @@
     background: var(--surface);
     border: 1px solid var(--border-line);
     border-radius: 6px;
-    padding: clamp(9px, 1.25vh, 14px) 18px;
-    margin: 8px 0 12px 0;
+    padding: clamp(7px, 1.1vh, 15px) 18px;
+    margin: 6px 0 10px 0;
     text-align: center;
     font-family: var(--font-math);
-    font-size: clamp(1.18rem, 2.3vh, 1.54rem);
+    font-size: clamp(1.22rem, 2.55vh, 1.95rem);
     line-height: 1.5;
     color: var(--text-main);
   }
@@ -871,64 +871,50 @@
     min-width: 22px;
   }
 
-  @media (max-height: 780px) and (min-width: 701px) {
+  @media (max-height: 760px) and (min-width: 701px) {
+    .slide-header {
+      height: 48px;
+    }
+    .slide-page {
+      padding-top: 12px;
+      padding-bottom: 36px;
+    }
     .slide-title {
-      font-size: 1.92rem;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
     }
     ul.main-list > li {
-      font-size: 1.30rem;
-      margin-bottom: 10px;
-      line-height: 1.40;
+      margin-bottom: 8px;
     }
     ul.main-list.compact > li {
-      font-size: 1.06rem;
-      margin-bottom: 6px;
-      line-height: 1.32;
-    }
-    ul.sub-list > li {
-      font-size: 1.10rem;
-      line-height: 1.34;
       margin-bottom: 4px;
     }
-    ul.main-list.compact ul.sub-list > li {
-      font-size: 0.98rem;
-      line-height: 1.30;
+    .table-wrap {
+      margin: 4px 0 8px 0;
     }
-    ol.num-list > li {
-      font-size: 0.98rem;
-      line-height: 1.30;
-      margin-bottom: 4px;
-    }
-    .takeaway-box {
-      font-size: 1.08rem;
-      padding: 9px 18px;
-    }
-    .slide-src {
-      font-size: 0.85rem;
-    }
-    .col-heading {
-      font-size: 1.12rem;
-      margin-bottom: 7px;
-    }
-    .eq-box {
-      font-size: 1.06rem;
-      padding: 8px 14px;
-      margin: 6px 0 8px 0;
-    }
-    table.reg-table {
-      font-size: 0.98rem;
-    }
-    table.reg-table.tight {
-      font-size: 0.86rem;
+    table.reg-table th,
+    table.reg-table td {
+      padding: 3.5px 7px;
     }
     table.reg-table.tight th,
     table.reg-table.tight td {
-      padding: 3.5px 6px;
+      padding: 2.8px 5.5px;
+    }
+    .eq-box {
+      padding: 6px 14px;
+      margin: 4px 0 7px 0;
+    }
+    .takeaway-box {
+      padding: 7px 16px;
+    }
+    .slide-src {
+      margin-top: 4px;
     }
     .fig-hero img {
       max-height: 55vh;
+    }
+    .fig-card img {
+      max-height: 51vh;
     }
   }
 
