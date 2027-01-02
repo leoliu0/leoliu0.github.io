@@ -2719,8 +2719,8 @@
     lightboxImg.alt = img.alt || '';
     const cap = img.closest('.fig-card') ? img.closest('.fig-card').querySelector('.fig-caption') : null;
     lightboxCap.textContent = cap ? cap.textContent.trim() : (img.alt || '');
-    imgLightbox.scrollTop = 0;
     imgLightbox.classList.add('open');
+    imgLightbox.scrollTop = 0;
   }
   function closeLightbox() {
     imgLightbox.classList.remove('open');
@@ -2807,6 +2807,11 @@
       return;
     }
     if (imgLightbox.classList.contains('open')) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        imgLightbox.scrollBy({ top: e.key === 'ArrowDown' ? 160 : -160 });
+        return;
+      }
       if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', ' '].includes(e.key)) {
         e.preventDefault();
         closeLightbox();
