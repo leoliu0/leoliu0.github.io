@@ -1984,55 +1984,247 @@
       </div>
     </div>
 
-    <!-- SLIDE 22: Private Firms & Lifecycle (before Table 7) -->
-    <div class="slide-page" data-category="3. Firm Growth" data-tag="Tables C.12&ndash;C.14" data-toc="Private Firms &amp; Lifecycle (C.12-C.14)">
+    <!-- SLIDE 22: Table C.12 (Full Private-Firm Patent Characteristics) -->
+    <div class="slide-page" data-category="3. Firm Growth" data-tag="Table C.12" data-toc="Private Firms: Patent Traits (Table C.12)">
       <div class="slide-inner">
-        <h2 class="slide-title">Private Firms and Firm Lifecycle (Tables C.12&ndash;C.14)</h2>
-        <div class="two-col">
-          <div>
-            <div class="col-heading">Private-Firm AI Patents (Table C.12)</div>
-            <div class="table-wrap">
-              <table class="reg-table tight">
-                <thead>
-                  <tr><th>Outcome (Firm&times;Yr &amp; IPC4&times;Yr FE)</th><th>AI Coef.</th><th><em>t</em>-stat</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Exploitative (Poisson)</td><td>0.055</td><td>(0.91)</td></tr>
-                  <tr class="hl"><td>Process (LPM)</td><td class="hl-num">0.091<sup>***</sup></td><td>(19.66)</td></tr>
-                  <tr><td>Specialization (OLS)</td><td>0.007<sup>***</sup></td><td>(2.77)</td></tr>
-                  <tr><td>Ln(Development Time) (OLS)</td><td>&minus;0.060<sup>***</sup></td><td>(&minus;11.69)</td></tr>
-                  <tr class="hl"><td>Forward Citations (Poisson)</td><td>0.388<sup>***</sup></td><td>(18.64)</td></tr>
-                  <tr><td>Generality (OLS)</td><td>0.030<sup>***</sup></td><td>(10.40)</td></tr>
-                  <tr><td>Breakthrough BK10 (LPM)</td><td>0.067<sup>***</sup></td><td>(18.28)</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <ul class="main-list compact">
-              <li>Relative to public firms, private AI is less exploitative (&minus;1.642<sup>***</sup>) and less process-oriented (&minus;0.052<sup>***</sup>; Table C.14A).</li>
-            </ul>
-          </div>
-          <div>
-            <div class="col-heading">Within-Startup Lifecycle (Table C.13)</div>
-            <div class="table-wrap">
-              <table class="reg-table tight">
-                <thead>
-                  <tr><th>Firm Characteristic (Standardized)</th><th>Coef.</th><th><em>t</em>-stat</th><th><em>N</em></th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Ln(Firm Age)</td><td>0.166<sup>*</sup></td><td>(1.83)</td><td>11,816</td></tr>
-                  <tr><td>Ln(Valuation)</td><td>0.210<sup>**</sup></td><td>(2.22)</td><td>4,361</td></tr>
-                  <tr><td>Ln(Patent Stock)</td><td>1.394<sup>***</sup></td><td>(9.15)</td><td>11,816</td></tr>
-                  <tr><td>Ln(Tech-Class Breadth)</td><td>1.076<sup>***</sup></td><td>(5.68)</td><td>11,816</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <ul class="main-list compact">
-              <li>Poisson, Firm and IPC4&times;Yr FE.</li>
-              <li>Public firms match on size (0.892<sup>***</sup>) and age (0.691<sup>***</sup>).</li>
-            </ul>
-          </div>
+        <h2 class="slide-title">Patent Characteristics: Private Firms (Table C.12)</h2>
+        <div class="table-wrap" style="margin: 2px 0 4px 0;">
+          <table class="reg-table tight">
+            <thead>
+              <tr><th colspan="5" class="left subhdr">Panel A. AI Innovation Strategy</th></tr>
+              <tr>
+                <th></th>
+                <th class="center">Exploitative<br>(1)</th>
+                <th class="center">Process<br>(2)</th>
+                <th class="center">Specialization<br>(3)</th>
+                <th class="center">Ln(Develop. Time)<br>(4)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AI</td>
+                <td class="center">0.055 <span class="tst">(0.91)</span></td>
+                <td class="center">0.091<sup>***</sup> <span class="tst">(19.66)</span></td>
+                <td class="center">0.007<sup>***</sup> <span class="tst">(2.77)</span></td>
+                <td class="center">&minus;0.060<sup>***</sup> <span class="tst">(&minus;11.69)</span></td>
+              </tr>
+              <tr class="midrule">
+                <td>IPC4 &times; Year &amp; Firm &times; Year FE</td>
+                <td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td>
+              </tr>
+              <tr>
+                <td>Model</td>
+                <td class="center">Poisson</td><td class="center">LPM</td><td class="center">OLS</td><td class="center">OLS</td>
+              </tr>
+              <tr>
+                <td>Obs.</td>
+                <td class="center">980,416</td><td class="center">1,037,061</td><td class="center">973,291</td><td class="center">922,703</td>
+              </tr>
+              <tr>
+                <td><em>R</em><sup>2</sup></td>
+                <td class="center">&mdash;</td><td class="center">0.24</td><td class="center">0.22</td><td class="center">0.27</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="takeaway-box">Startups begin less exploitative, then turn exploitative as scope grows.</div>
+        <div class="table-wrap" style="margin: 2px 0 4px 0;">
+          <table class="reg-table tight">
+            <thead>
+              <tr><th colspan="4" class="left subhdr">Panel B. Knowledge Spillovers, Values, and Technological Importance</th></tr>
+              <tr>
+                <th></th>
+                <th class="center">Forw. Cites<br>(1)</th>
+                <th class="center">Generality<br>(2)</th>
+                <th class="center">BK10<br>(3)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AI</td>
+                <td class="center">0.388<sup>***</sup> <span class="tst">(18.64)</span></td>
+                <td class="center">0.030<sup>***</sup> <span class="tst">(10.40)</span></td>
+                <td class="center">0.067<sup>***</sup> <span class="tst">(18.28)</span></td>
+              </tr>
+              <tr class="midrule">
+                <td>IPC4 &times; Year &amp; Firm &times; Year FE</td>
+                <td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td>
+              </tr>
+              <tr>
+                <td>Model</td>
+                <td class="center">Poisson</td><td class="center">OLS</td><td class="center">LPM</td>
+              </tr>
+              <tr>
+                <td>Obs.</td>
+                <td class="center">1,030,681</td><td class="center">786,574</td><td class="center">1,036,935</td>
+              </tr>
+              <tr>
+                <td><em>R</em><sup>2</sup></td>
+                <td class="center">&mdash;</td><td class="center">0.31</td><td class="center">0.38</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="takeaway-box" style="padding: 6px 14px;">Private AI is more process-oriented, narrower, faster to develop, and higher-impact; Exploitative is insignificant.</div>
+        <div class="slide-src">Table C.12 (1976&ndash;2016), patent level; firm-clustered t-stats in parentheses.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 23: Table C.13 (Full Within-Startup Scope Table) -->
+    <div class="slide-page" data-category="3. Firm Growth" data-tag="Table C.13" data-toc="Private Scope &amp; Lifecycle (Table C.13)">
+      <div class="slide-inner">
+        <h2 class="slide-title">AI Patents and Product Scope in Private Firms (Table C.13)</h2>
+        <div class="table-wrap">
+          <table class="reg-table tight">
+            <thead>
+              <tr>
+                <th></th>
+                <th class="center subhdr" colspan="4">Outcome = Exploitative</th>
+              </tr>
+              <tr>
+                <th></th>
+                <th class="center">(1)</th><th class="center">(2)</th><th class="center">(3)</th><th class="center">(4)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ln(Firm Age)</td>
+                <td class="center">0.166<sup>*</sup> <span class="tst">(1.83)</span></td><td class="center"></td><td class="center"></td><td class="center"></td>
+              </tr>
+              <tr>
+                <td>Ln(Valuation)</td>
+                <td class="center"></td><td class="center">0.210<sup>**</sup> <span class="tst">(2.22)</span></td><td class="center"></td><td class="center"></td>
+              </tr>
+              <tr>
+                <td>Ln(Patent Stock)</td>
+                <td class="center"></td><td class="center"></td><td class="center">1.394<sup>***</sup> <span class="tst">(9.15)</span></td><td class="center"></td>
+              </tr>
+              <tr>
+                <td>Ln(IPC4 Breadth)</td>
+                <td class="center"></td><td class="center"></td><td class="center"></td><td class="center">1.076<sup>***</sup> <span class="tst">(5.68)</span></td>
+              </tr>
+              <tr class="midrule">
+                <td>Model</td>
+                <td class="center">Poisson</td><td class="center">Poisson</td><td class="center">Poisson</td><td class="center">Poisson</td>
+              </tr>
+              <tr>
+                <td>IPC4 &times; Year FE</td>
+                <td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td>
+              </tr>
+              <tr>
+                <td>Firm FE</td>
+                <td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td>
+              </tr>
+              <tr>
+                <td>Obs.</td>
+                <td class="center">11,816</td><td class="center">4,361</td><td class="center">11,816</td><td class="center">11,816</td>
+              </tr>
+              <tr>
+                <td>Pseudo <em>R</em><sup>2</sup></td>
+                <td class="center">0.224</td><td class="center">0.251</td><td class="center">0.312</td><td class="center">0.285</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="main-list compact">
+          <li>Each column enters one standardized regressor (unit SD) on AI patents filed through 2016 by PitchBook-matched private firms; Column (2) uses the priced-round subsample.</li>
+        </ul>
+        <div class="takeaway-box">Within startups, AI patents turn more exploitative with age, valuation, patent stock, and IPC4 breadth.</div>
+        <div class="slide-src">Table C.13, firm-clustered t-stats; patent stock and IPC4 breadth count cumulative applications through t&minus;1.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 24: Table C.14 (Full Public vs Private & Public Size/Age) -->
+    <div class="slide-page" data-category="3. Firm Growth" data-tag="Table C.14" data-toc="Public vs. Private &amp; Size/Age (Table C.14)">
+      <div class="slide-inner">
+        <h2 class="slide-title">Patent Characteristics: Heterogeneity (Table C.14)</h2>
+        <div class="table-wrap" style="margin: 2px 0 4px 0;">
+          <table class="reg-table tight">
+            <thead>
+              <tr><th colspan="4" class="left subhdr">Panel A. Public vs. Private (AI Patents)</th></tr>
+              <tr>
+                <th></th>
+                <th class="center">Exploitative (1)</th>
+                <th class="center">Process (2)</th>
+                <th class="center">Specialization (3)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Private Firm</td>
+                <td class="center">&minus;1.642<sup>***</sup> <span class="tst">(&minus;3.73)</span></td>
+                <td class="center">&minus;0.052<sup>***</sup> <span class="tst">(&minus;2.94)</span></td>
+                <td class="center">&minus;0.004 <span class="tst">(&minus;0.88)</span></td>
+              </tr>
+              <tr class="midrule">
+                <td>IPC4 &times; Year FE (no firm FE)</td>
+                <td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td>
+              </tr>
+              <tr>
+                <td>Model</td>
+                <td class="center">Poisson</td><td class="center">LPM</td><td class="center">OLS</td>
+              </tr>
+              <tr>
+                <td>Obs.</td>
+                <td class="center">333,046</td><td class="center">333,391</td><td class="center">314,514</td>
+              </tr>
+              <tr>
+                <td><em>R</em><sup>2</sup></td>
+                <td class="center">&mdash;</td><td class="center">0.04</td><td class="center">0.05</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="margin: 2px 0 4px 0;">
+          <table class="reg-table tight">
+            <thead>
+              <tr><th colspan="7" class="left subhdr">Panel B. Public Firms by Size and Age (AI Patents, Logs)</th></tr>
+              <tr>
+                <th></th>
+                <th class="center subhdr" colspan="2">Exploitative</th>
+                <th class="center subhdr" colspan="2">Process</th>
+                <th class="center subhdr" colspan="2">Specialization</th>
+              </tr>
+              <tr>
+                <th></th>
+                <th class="center">(1)</th><th class="center">(2)</th>
+                <th class="center">(3)</th><th class="center">(4)</th>
+                <th class="center">(5)</th><th class="center">(6)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ln(Assets)</td>
+                <td class="center">0.892<sup>***</sup> <span class="tst">(6.77)</span></td><td class="center"></td>
+                <td class="center">0.004 <span class="tst">(0.63)</span></td><td class="center"></td>
+                <td class="center">0.004 <span class="tst">(1.37)</span></td><td class="center"></td>
+              </tr>
+              <tr>
+                <td>Ln(Firm Age)</td>
+                <td class="center"></td><td class="center">0.691<sup>***</sup> <span class="tst">(3.89)</span></td>
+                <td class="center"></td><td class="center">0.002 <span class="tst">(0.25)</span></td>
+                <td class="center"></td><td class="center">0.002 <span class="tst">(0.77)</span></td>
+              </tr>
+              <tr class="midrule">
+                <td>IPC4 &times; Year FE (no firm FE)</td>
+                <td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td><td class="center">&check;</td>
+              </tr>
+              <tr>
+                <td>Model</td>
+                <td class="center">Poisson</td><td class="center">Poisson</td><td class="center">LPM</td><td class="center">LPM</td><td class="center">OLS</td><td class="center">OLS</td>
+              </tr>
+              <tr>
+                <td>Obs.</td>
+                <td class="center">237,208</td><td class="center">237,330</td><td class="center">237,406</td><td class="center">237,530</td><td class="center">225,164</td><td class="center">225,287</td>
+              </tr>
+              <tr>
+                <td><em>R</em><sup>2</sup></td>
+                <td class="center">&mdash;</td><td class="center">&mdash;</td><td class="center">0.04</td><td class="center">0.04</td><td class="center">0.06</td><td class="center">0.05</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="takeaway-box" style="padding: 6px 14px;">Private AI is less exploitative and less process-oriented than public AI; larger and older public firms file more exploitative AI.</div>
+        <div class="slide-src">Table C.14 (1976&ndash;2016), firm-clustered t-stats; Panel B uses raw logs (no firm FE).</div>
       </div>
     </div>
 
@@ -2756,7 +2948,7 @@
   <!-- Navigation Controls -->
   <div class="nav-controls">
     <button class="nav-btn" id="prev-btn" type="button" aria-label="Previous slide">&lsaquo;</button>
-    <div class="slide-counter" id="slide-indicator">1 / 37</div>
+    <div class="slide-counter" id="slide-indicator">1 / 39</div>
     <button class="nav-btn" id="next-btn" type="button" aria-label="Next slide">&rsaquo;</button>
   </div>
 </div>
@@ -2765,7 +2957,7 @@
 <div id="toc-overlay" role="dialog" aria-label="Slide outline">
   <div class="toc-panel">
     <div class="toc-header">
-      <h3 id="toc-title">Slide Outline (37)</h3>
+      <h3 id="toc-title">Slide Outline (39)</h3>
       <button class="toc-btn" id="toc-close" type="button">Close</button>
     </div>
     <ul class="toc-list" id="toc-list"></ul>
