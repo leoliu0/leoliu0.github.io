@@ -566,16 +566,13 @@
     padding: 8px 10px;
   }
 
-  .fig-card.patent-card a {
-    display: block;
-  }
-
   .fig-card.patent-card .fig-caption {
     font-size: clamp(0.90rem, 1.70vh, 1.28rem);
     margin-bottom: 6px;
   }
 
   .fig-card.patent-card .fig-caption a {
+    display: inline;
     color: var(--navy-primary);
     text-decoration: none;
     border-bottom: 1px dotted #94a3b8;
@@ -604,9 +601,10 @@
     z-index: 2000;
     background: rgba(15, 23, 42, 0.90);
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     flex-direction: column;
-    padding: 18px 20px;
+    overflow-y: auto;
+    padding: 18px 20px 28px 20px;
     gap: 10px;
     cursor: zoom-out;
   }
@@ -616,24 +614,30 @@
   }
 
   #img-lightbox img {
-    max-width: 96vw;
-    max-height: 88vh;
-    width: auto;
+    width: min(94vw, 1520px);
+    max-width: none;
+    max-height: none;
     height: auto;
+    flex-shrink: 0;
     background: #ffffff;
     border-radius: 4px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    cursor: default;
+    cursor: zoom-out;
   }
 
   .lightbox-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: min(96vw, 1280px);
+    width: min(94vw, 1520px);
     color: #f1f5f9;
     font-size: 0.95rem;
     gap: 12px;
+    padding: 4px 0;
+    background: rgba(15, 23, 42, 0.85);
   }
 
   .lightbox-close {
@@ -2715,6 +2719,7 @@
     lightboxImg.alt = img.alt || '';
     const cap = img.closest('.fig-card') ? img.closest('.fig-card').querySelector('.fig-caption') : null;
     lightboxCap.textContent = cap ? cap.textContent.trim() : (img.alt || '');
+    imgLightbox.scrollTop = 0;
     imgLightbox.classList.add('open');
   }
   function closeLightbox() {
@@ -2727,10 +2732,11 @@
       openLightbox(img);
     });
   });
-  lightboxClose.addEventListener('click', closeLightbox);
-  imgLightbox.addEventListener('click', (e) => {
-    if (e.target === imgLightbox) closeLightbox();
+  lightboxClose.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeLightbox();
   });
+  imgLightbox.addEventListener('click', closeLightbox);
 
   if (tocTitle) tocTitle.textContent = `Slide Outline (${pages.length})`;
 
@@ -2800,7 +2806,13 @@
       tocOverlay.classList.remove('open');
       return;
     }
-    if (imgLightbox.classList.contains('open')) return;
+    if (imgLightbox.classList.contains('open')) {
+      if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', ' '].includes(e.key)) {
+        e.preventDefault();
+        closeLightbox();
+      }
+      return;
+    }
     if (e.key === 'm' || e.key === 'M' || e.key === 'g' || e.key === 'G') {
       tocOverlay.classList.toggle('open');
       return;
