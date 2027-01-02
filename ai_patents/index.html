@@ -2115,9 +2115,13 @@
     <div class="slide-page" data-category="4. Knowledge Spillovers &amp; Concentration" data-tag="Table 8" data-toc="4. Knowledge Spillovers (Table 8)">
       <div class="slide-inner">
         <h2 class="slide-title">Within-Firm and Cross-Firm Knowledge Spillovers (Table 8)</h2>
-        <ul class="main-list compact">
-          <li>Poisson PML (<span class="cite">Bloom et al. 2013 ECMA</span>), peer stock (<em>Spilltech</em>), rivalry (<em>Spillsic</em>), controls, Firm + Year FE.</li>
+        <ul class="main-list compact" style="margin-bottom: 3px;">
+          <li>Poisson PML (<span class="cite">Bloom et al. 2013 ECMA</span>) of <em>t</em>+1 grants (<em>m</em> &isin; {All, AI, non-AI}) on 10-year stocks <em>K<sup>k</sup><sub>i,t</sub></em> ([<em>t</em>&minus;9, <em>t</em>]).</li>
         </ul>
+        <div class="eq-box" style="line-height: 1.30; padding: 5px 12px; margin: 3px 0 6px 0;">
+          <div><span class="math">Pat<sup>m</sup><sub>i,t+1</sub></span> = exp(&Sigma;<sub><em>k</em></sub> [<span class="math">&beta;</span><sub>1<em>k</em></sub> ln(1 + <span class="math">K<sup>k</sup><sub>i,t</sub></span>) + <span class="math">&beta;</span><sub>2<em>k</em></sub> ln(1 + <span class="math">Spilltech<sup>k</sup><sub>i,t</sub></span>)] + <span class="math">&beta;</span><sub>3</sub> ln(1 + <span class="math">Spillsic<sub>i,t</sub></span>) + <span class="math">&delta;X<sub>i,t</sub></span> + <span class="math">&alpha;<sub>i</sub></span> + <span class="math">&lambda;<sub>t</sub></span>)</div>
+          <div><span class="math">Spilltech<sup>k</sup><sub>i,t</sub></span> = &Sigma;<sub><em>j</em> &ne; <em>i</em></sub> <span class="math-rm">TECH</span><sub><em>ij,t</em></sub> <span class="math">K<sup>k</sup><sub>j,t</sub></span>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math">Spillsic<sub>i,t</sub></span> = &Sigma;<sub><em>j</em> &ne; <em>i</em></sub> <span class="math-rm">SIC</span><sub><em>ij,t</em></sub> <span class="math">K</span><sup><span class="math-rm">all</span></sup><sub><em>j,t</em></sub> &nbsp;&nbsp;(<em>k</em> &isin; {<span class="math-rm">AI</span>, <span class="math-rm">non-AI</span>})</div>
+        </div>
         <div class="table-wrap">
           <table class="reg-table tight">
             <thead>
@@ -2168,8 +2172,9 @@
             </tbody>
           </table>
         </div>
-        <ul class="main-list compact">
-          <li><em>Spilltech</em> weights peer firms&rsquo; patent stocks by cosine similarity of technology classes (CPC3); <em>Spillsic</em> weights peer stocks by product-market overlap (SIC4 sales shares).</li>
+        <ul class="main-list compact" style="margin-top: 4px;">
+          <li><em>TECH<sub>ij,t</sub></em> is uncentered cosine similarity of primary CPC3 shares [<em>t</em>&minus;9, <em>t</em>]; <em>SIC<sub>ij,t</sub></em> is cosine similarity of SIC4 segment sales shares.</li>
+          <li>Unstandardized ln(1 + <em>x</em>) coefficients are elasticities; <em>X<sub>i,t</sub></em> includes log assets, R&amp;D/assets, and AI science exposure (Firm + Year FE).</li>
         </ul>
         <div class="takeaway-box">Own stocks specialize. Peer AI yields larger estimated elasticities, while product-market rivalry predicts less AI patenting.</div>
         <div class="slide-src">Table 8 (1976&ndash;2016), firm-clustered SEs; separate-stock columns (1), (2), (4), (5), (7), (8) shown.</div>
