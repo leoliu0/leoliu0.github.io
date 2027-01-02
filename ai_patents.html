@@ -750,12 +750,6 @@
     padding: clamp(3px, 0.38vh, 5.5px) clamp(5px, 0.45vw, 8px);
   }
 
-  table.reg-table.spill9 th,
-  table.reg-table.spill9 td {
-    padding: 1.8px 4px;
-    line-height: 1.06;
-  }
-
   table.reg-table tr.panel-row td {
     text-align: left;
     font-style: italic;
@@ -1037,11 +1031,6 @@
     table.reg-table.tight th,
     table.reg-table.tight td {
       padding: 2.8px 5.5px;
-    }
-    table.reg-table.spill9 th,
-    table.reg-table.spill9 td {
-      padding: 1.5px 4px;
-      line-height: 1.05;
     }
     .eq-box {
       padding: 6px 14px;
@@ -2126,81 +2115,75 @@
     <div class="slide-page" data-category="4. Knowledge Spillovers &amp; Concentration" data-tag="Table 8" data-toc="4. Knowledge Spillovers (Table 8)">
       <div class="slide-inner">
         <h2 class="slide-title">Within-Firm and Cross-Firm Knowledge Spillovers (Table 8)</h2>
-        <ul class="main-list compact" style="margin-bottom: 3px;">
+        <ul class="main-list compact">
           <li>Poisson PML (<span class="cite">Bloom et al. 2013 ECMA</span>) of <em>t</em>+1 grants (<em>m</em> &isin; {All, AI, non-AI}) on 10-year stocks <em>K<sup>k</sup><sub>i,t</sub></em> ([<em>t</em>&minus;9, <em>t</em>]).</li>
         </ul>
-        <div class="eq-box" style="line-height: 1.20; padding: 3px 12px; margin: 2px 0 4px 0;">
+        <div class="eq-box" style="line-height: 1.32; padding: 5px 14px;">
           <div><span class="math">Pat<sup>m</sup><sub>i,t+1</sub></span> = exp(&Sigma;<sub><em>k</em></sub> [<span class="math">&beta;</span><sub>1<em>k</em></sub> ln(1 + <span class="math">K<sup>k</sup><sub>i,t</sub></span>) + <span class="math">&beta;</span><sub>2<em>k</em></sub> ln(1 + <span class="math">Spilltech<sup>k</sup><sub>i,t</sub></span>)] + <span class="math">&beta;</span><sub>3</sub> ln(1 + <span class="math">Spillsic<sub>i,t</sub></span>) + <span class="math">&delta;X<sub>i,t</sub></span> + <span class="math">&alpha;<sub>i</sub></span> + <span class="math">&lambda;<sub>t</sub></span>)</div>
           <div><span class="math">Spilltech<sup>k</sup><sub>i,t</sub></span> = &Sigma;<sub><em>j</em> &ne; <em>i</em></sub> <span class="math-rm">TECH</span><sub><em>ij,t</em></sub> <span class="math">K<sup>k</sup><sub>j,t</sub></span>, &nbsp;&nbsp;&nbsp;&nbsp; <span class="math">Spillsic<sub>i,t</sub></span> = &Sigma;<sub><em>j</em> &ne; <em>i</em></sub> <span class="math-rm">SIC</span><sub><em>ij,t</em></sub> <span class="math">K</span><sup><span class="math-rm">all</span></sup><sub><em>j,t</em></sub> &nbsp;&nbsp;(<em>k</em> &isin; {<span class="math-rm">AI</span>, <span class="math-rm">non-AI</span>})</div>
         </div>
-        <div class="table-wrap" style="margin: 2px 0 4px 0;">
-          <table class="reg-table tight spill9">
+        <div class="table-wrap">
+          <table class="reg-table tight">
             <thead>
               <tr>
                 <th></th>
-                <th class="center subhdr" colspan="3">All Patents (<em>N</em> = 84,735)</th>
-                <th class="center subhdr" colspan="3">AI Patents (<em>N</em> = 39,271)</th>
-                <th class="center subhdr" colspan="3">Non-AI Patents (<em>N</em> = 82,243)</th>
-              </tr>
-              <tr>
-                <th></th>
-                <th class="center">(1)</th><th class="center">(2)</th><th class="center">(3)</th>
-                <th class="center">(4)</th><th class="center">(5)</th><th class="center">(6)</th>
-                <th class="center">(7)</th><th class="center">(8)</th><th class="center">(9)</th>
+                <th class="center">All Patents (3)<br><span class="tst"><em>N</em> = 84,735</span></th>
+                <th class="center">AI Patents (6)<br><span class="tst"><em>N</em> = 39,271</span></th>
+                <th class="center">Non-AI Patents (9)<br><span class="tst"><em>N</em> = 82,243</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Own AI Stock</td>
-                <td class="center">0.207<sup>***</sup><br><span class="tst">(5.62)</span></td><td class="center">0.221<sup>***</sup><br><span class="tst">(5.82)</span></td><td class="center">0.200<sup>***</sup><br><span class="tst">(5.85)</span></td>
-                <td class="center"><strong>0.629<sup>***</sup></strong><br><span class="tst">(7.71)</span></td><td class="center">0.636<sup>***</sup><br><span class="tst">(7.79)</span></td><td class="center">0.623<sup>***</sup><br><span class="tst">(7.43)</span></td>
-                <td class="center">0.161<sup>***</sup><br><span class="tst">(5.29)</span></td><td class="center">0.173<sup>***</sup><br><span class="tst">(5.50)</span></td><td class="center">0.156<sup>***</sup><br><span class="tst">(5.42)</span></td>
+                <td class="center">0.200<sup>***</sup> <span class="tst">(5.85)</span></td>
+                <td class="center"><strong>0.623<sup>***</sup></strong> <span class="tst">(7.43)</span></td>
+                <td class="center">0.156<sup>***</sup> <span class="tst">(5.42)</span></td>
               </tr>
               <tr>
                 <td>Own Non-AI Stock</td>
-                <td class="center">0.329<sup>***</sup><br><span class="tst">(9.96)</span></td><td class="center">0.320<sup>***</sup><br><span class="tst">(9.50)</span></td><td class="center">0.336<sup>***</sup><br><span class="tst">(11.17)</span></td>
-                <td class="center"><strong>&minus;0.159<sup>**</sup></strong><br><span class="tst">(&minus;2.05)</span></td><td class="center">&minus;0.165<sup>**</sup><br><span class="tst">(&minus;2.12)</span></td><td class="center">&minus;0.153<sup>**</sup><br><span class="tst">(&minus;1.96)</span></td>
-                <td class="center"><strong>0.374<sup>***</sup></strong><br><span class="tst">(12.09)</span></td><td class="center">0.367<sup>***</sup><br><span class="tst">(11.48)</span></td><td class="center">0.379<sup>***</sup><br><span class="tst">(13.10)</span></td>
+                <td class="center">0.336<sup>***</sup> <span class="tst">(11.17)</span></td>
+                <td class="center"><strong>&minus;0.153<sup>**</sup></strong> <span class="tst">(&minus;1.96)</span></td>
+                <td class="center"><strong>0.379<sup>***</sup></strong> <span class="tst">(13.10)</span></td>
               </tr>
               <tr class="hl">
                 <td>Spilltech (AI)</td>
-                <td class="center hl-num">0.127<sup>***</sup><br><span class="tst">(3.31)</span></td><td class="center"></td><td class="center hl-num">0.186<sup>*</sup><br><span class="tst">(1.79)</span></td>
-                <td class="center hl-num">0.058<sup>***</sup><br><span class="tst">(2.69)</span></td><td class="center"></td><td class="center">0.111<br><span class="tst">(0.79)</span></td>
-                <td class="center hl-num">0.114<sup>***</sup><br><span class="tst">(2.69)</span></td><td class="center"></td><td class="center">0.157<br><span class="tst">(1.51)</span></td>
+                <td class="center hl-num">0.186<sup>*</sup> <span class="tst">(1.79)</span></td>
+                <td class="center">0.111 <span class="tst">(0.79)</span></td>
+                <td class="center">0.157 <span class="tst">(1.51)</span></td>
               </tr>
               <tr class="hl">
                 <td>Spilltech (Non-AI)</td>
-                <td class="center"></td><td class="center">0.089<sup>***</sup><br><span class="tst">(3.90)</span></td><td class="center">&minus;0.055<br><span class="tst">(&minus;0.80)</span></td>
-                <td class="center"></td><td class="center">0.044<sup>***</sup><br><span class="tst">(2.74)</span></td><td class="center">&minus;0.044<br><span class="tst">(&minus;0.40)</span></td>
-                <td class="center"></td><td class="center">0.080<sup>***</sup><br><span class="tst">(3.16)</span></td><td class="center">&minus;0.041<br><span class="tst">(&minus;0.62)</span></td>
+                <td class="center">&minus;0.055 <span class="tst">(&minus;0.80)</span></td>
+                <td class="center">&minus;0.044 <span class="tst">(&minus;0.40)</span></td>
+                <td class="center">&minus;0.041 <span class="tst">(&minus;0.62)</span></td>
               </tr>
               <tr>
                 <td>Spillsic (Rivalry)</td>
-                <td class="center">0.008<br><span class="tst">(0.60)</span></td><td class="center">0.006<br><span class="tst">(0.46)</span></td><td class="center">0.009<br><span class="tst">(0.70)</span></td>
-                <td class="center"><strong>&minus;0.085<sup>***</sup></strong><br><span class="tst">(&minus;2.92)</span></td><td class="center">&minus;0.086<sup>***</sup><br><span class="tst">(&minus;2.93)</span></td><td class="center">&minus;0.085<sup>***</sup><br><span class="tst">(&minus;2.90)</span></td>
-                <td class="center">0.017<br><span class="tst">(1.30)</span></td><td class="center">0.015<br><span class="tst">(1.16)</span></td><td class="center">0.018<br><span class="tst">(1.38)</span></td>
+                <td class="center">0.009 <span class="tst">(0.70)</span></td>
+                <td class="center"><strong>&minus;0.085<sup>***</sup></strong> <span class="tst">(&minus;2.90)</span></td>
+                <td class="center">0.018 <span class="tst">(1.38)</span></td>
               </tr>
               <tr class="midrule">
                 <td>Wald <em>p</em>: Spilltech AI = Non-AI</td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.159]</span></td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.535]</span></td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.239]</span></td>
+                <td class="center"><span class="tst">[0.159]</span></td>
+                <td class="center"><span class="tst">[0.535]</span></td>
+                <td class="center"><span class="tst">[0.239]</span></td>
               </tr>
               <tr>
                 <td>Wald <em>p</em>: Own AI = Non-AI</td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[0.016]</span></td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[&lt;0.001]</span></td>
-                <td class="center"></td><td class="center"></td><td class="center"><span class="tst">[&lt;0.001]</span></td>
+                <td class="center"><span class="tst">[0.016]</span></td>
+                <td class="center"><span class="tst">[&lt;0.001]</span></td>
+                <td class="center"><span class="tst">[&lt;0.001]</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <ul class="main-list compact" style="margin-top: 3px;">
+        <ul class="main-list compact">
           <li><em>TECH<sub>ij,t</sub></em> is uncentered cosine similarity of primary CPC3 shares [<em>t</em>&minus;9, <em>t</em>]; <em>SIC<sub>ij,t</sub></em> is cosine similarity of SIC4 segment sales shares.</li>
           <li>Unstandardized ln(1 + <em>x</em>) coefficients are elasticities; <em>X<sub>i,t</sub></em> includes log assets, R&amp;D/assets, and AI science exposure (Firm + Year FE).</li>
         </ul>
-        <div class="takeaway-box" style="padding: 6px 14px;">Own stocks specialize (<em>p</em> &le; 0.016). Separately, peer AI is larger (0.127 vs. 0.089); jointly, equality is not rejected (<em>p</em> &ge; 0.159).</div>
-        <div class="slide-src">Table 8 (1976&ndash;2016), firm-clustered SEs; Columns (3), (6), and (9) enter AI and non-AI peer stocks jointly.</div>
+        <div class="takeaway-box">Own stocks specialize (<em>p</em> &lt; 0.001, Cols. 6, 9); rivalry predicts less AI patenting (&minus;0.085<sup>***</sup>). Peer AI = non-AI not rejected (<em>p</em> &ge; 0.159).</div>
+        <div class="slide-src">Table 8 (1976&ndash;2016), firm-clustered SEs; horse-race Columns (3), (6), (9).</div>
       </div>
     </div>
 
